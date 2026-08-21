@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alaska & Hawaii 2026 — Master Itinerary v7</title>
+<style>
+:root {
+  --ak: #0C447C; --ak-l: #E6F1FB; --ak-m: #378ADD;
+  --hi: #0F6E56; --hi-l: #E1F5EE; --hi-m: #1D9E75;
+  --hn: #7C3D0C; --hn-l: #FEF3E2;
+  --gn: #166534; --gn-l: #DCFCE7;
+  --am: #BA7517; --am-l: #FAEEDA;
+  --rd: #991B1B; --rd-l: #FEE2E2;
+  --pu: #5B21B6; --pu-l: #EDE9FE;
+  --text: #1a1a1a; --muted: #5a5a5a;
+  --border: rgba(0,0,0,0.09); --bg: #f7f7f5; --card: #fff;
+  --r: 14px; --rs: 8px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.6; }
+
+.hero { background: linear-gradient(135deg, #042C53 0%, #0C447C 40%, #085041 100%); color: #fff; padding: 2.5rem 2rem 2rem; text-align: center; }
+.hero h1 { font-size: 2rem; font-weight: 800; margin-bottom: 0.3rem; letter-spacing: -0.5px; }
+.hero p { opacity: 0.8; font-size: 0.9rem; margin-bottom: 1.3rem; }
+.pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.pill { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25); border-radius: 999px; padding: 4px 12px; font-size: 11.5px; font-weight: 500; }
+
+.tabs { display: flex; background: #fff; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 99; overflow-x: auto; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+.tab { padding: 12px 16px; font-size: 12.5px; font-weight: 600; cursor: pointer; border: none; background: none; color: var(--muted); border-bottom: 3px solid transparent; white-space: nowrap; }
+.tab.ak { color: var(--ak); border-bottom-color: var(--ak-m); }
+.tab.hi { color: var(--hi); border-bottom-color: var(--hi-m); }
+.tab.hn { color: var(--hn); border-bottom-color: var(--hn); }
+.tab.co { color: var(--am); border-bottom-color: var(--am); }
+
+.sec { display: none; padding: 1.5rem; max-width: 900px; margin: 0 auto; }
+.sec.on { display: block; }
+
+.sh { display: flex; align-items: center; gap: 10px; margin: 1.5rem 0 0.9rem; padding-bottom: 10px; border-bottom: 2px solid; }
+.sh.ak { border-color: var(--ak-l); } .sh.hi { border-color: var(--hi-l); } .sh.hn { border-color: var(--hn-l); }
+.sh .bdg { padding: 3px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+.bdg.ak { background: var(--ak-l); color: var(--ak); }
+.bdg.hi { background: var(--hi-l); color: var(--hi); }
+.bdg.hn { background: var(--hn-l); color: var(--hn); }
+.sh h2 { font-size: 1rem; font-weight: 700; }
+
+.dc { background: var(--card); border: 0.5px solid var(--border); border-radius: var(--r); margin-bottom: 10px; overflow: hidden; }
+.dc.star { border-left: 4px solid #F59E0B; }
+.dc.conf { border-left: 4px solid #16A34A; }
+.dc.flex { border-left: 4px solid #9CA3AF; }
+.dh { display: flex; align-items: center; gap: 12px; padding: 13px 15px; cursor: pointer; user-select: none; }
+.dh:hover { background: #fafaf8; }
+.dn { width: 44px; height: 44px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; }
+.dn.ak { background: var(--ak-l); } .dn.hi { background: var(--hi-l); } .dn.hn { background: var(--hn-l); }
+.dn.star { background: #FEF3C7; } .dn.gn { background: var(--gn-l); } .dn.gr { background: #F3F4F6; }
+.dn .s { font-size: 9px; font-weight: 700; text-transform: uppercase; }
+.dn.ak .s { color: var(--ak); } .dn.hi .s { color: var(--hi); } .dn.hn .s { color: var(--hn); }
+.dn.star .s { color: #92400E; } .dn.gn .s { color: var(--gn); } .dn.gr .s { color: #6B7280; }
+.dn .b { font-size: 16px; font-weight: 800; line-height: 1; }
+.dn.ak .b { color: var(--ak); } .dn.hi .b { color: var(--hi); } .dn.hn .b { color: var(--hn); }
+.dn.star .b { color: #92400E; } .dn.gn .b { color: var(--gn); } .dn.gr .b { color: #6B7280; }
+.di { flex: 1; min-width: 0; }
+.di .dl { font-size: 11px; color: var(--muted); }
+.di .dt { font-size: 14px; font-weight: 700; }
+.di .ds { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+.ch { font-size: 14px; color: var(--muted); transition: transform 0.2s; flex-shrink: 0; }
+.dc.op .ch { transform: rotate(180deg); }
+.db { display: none; padding: 0 15px 16px; }
+.dc.op .db { display: block; }
+
+.sched { display: flex; flex-direction: column; border: 0.5px solid var(--border); border-radius: var(--rs); overflow: hidden; margin-top: 4px; }
+.sr { display: flex; gap: 0; border-bottom: 0.5px solid var(--border); }
+.sr:last-child { border-bottom: none; }
+.sr:hover { background: #fafaf9; }
+.st { width: 64px; min-width: 64px; font-size: 10.5px; font-weight: 700; color: #fff; padding: 10px 8px; display: flex; align-items: flex-start; justify-content: center; text-align: center; line-height: 1.3; }
+.st.ak { background: var(--ak); } .st.hi { background: var(--hi); } .st.hn { background: var(--hn); }
+.st.star { background: #D97706; } .st.gn { background: var(--gn); } .st.gr { background: #6B7280; }
+.sc-row { flex: 1; padding: 10px 12px; }
+.stl { font-weight: 700; font-size: 13px; margin-bottom: 2px; }
+.sd { font-size: 12px; color: var(--muted); line-height: 1.55; }
+
+.tag { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px; margin: 3px 3px 0 0; text-transform: uppercase; }
+.booked { background: var(--gn-l); color: var(--gn); }
+.optional { background: #F3F4F6; color: #4B5563; }
+.warn-tag { background: #FCEBEB; color: #9B1C1C; }
+.tip-tag { background: #EAF3DE; color: #3B6D11; }
+.ctr { background: #FEF3C7; color: #92400E; }
+.must { background: #FAECE7; color: #993C1D; }
+.pending { background: var(--rd-l); color: var(--rd); }
+
+/* LINKS */
+a { color: inherit; text-decoration: none; }
+.map-link { display: inline-flex; align-items: center; gap: 4px; background: var(--ak-l); color: var(--ak); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px; margin: 3px 3px 0 0; text-decoration: none; }
+.map-link.hi { background: var(--hi-l); color: var(--hi); }
+.map-link.hn { background: var(--hn-l); color: var(--hn); }
+.web-link { display: inline-flex; align-items: center; gap: 4px; background: var(--pu-l); color: var(--pu); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px; margin: 3px 3px 0 0; text-decoration: none; }
+
+.sleep-box { background: var(--gn-l); border-left: 3px solid #16A34A; border-radius: 0 var(--rs) var(--rs) 0; padding: 10px 13px; margin-top: 10px; }
+.sleep-box .sl { font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--gn); margin-bottom: 2px; }
+.sleep-box .sa { font-size: 13px; font-weight: 700; color: #14532D; }
+.sleep-box .sn { font-size: 11px; color: #166534; margin-top: 2px; }
+
+.food-box { background: var(--am-l); border-radius: var(--rs); padding: 11px 13px; margin-top: 10px; }
+.food-box h4 { font-size: 11px; font-weight: 700; text-transform: uppercase; color: #92400E; letter-spacing: 0.4px; margin-bottom: 7px; }
+.food-box ul { padding-left: 0; list-style: none; }
+.food-box li { font-size: 12px; color: #78350F; margin-bottom: 5px; line-height: 1.5; }
+
+.alt-box { background: var(--ak-l); border-radius: var(--rs); padding: 11px 13px; margin-top: 10px; }
+.alt-box.hi { background: var(--hi-l); }
+.alt-box.hn { background: var(--hn-l); }
+.alt-box h4 { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 7px; }
+.alt-box.ak h4 { color: var(--ak); } .alt-box.hi h4 { color: var(--hi); } .alt-box.hn h4 { color: var(--hn); }
+.alt-box ul { padding-left: 0; list-style: none; }
+.alt-box li { font-size: 12px; margin-bottom: 5px; line-height: 1.5; }
+.alt-box.ak li { color: #185FA5; } .alt-box.hi li { color: #0F6E56; } .alt-box.hn li { color: var(--hn); }
+
+.warn-box { background: #FFF8E6; border: 1px solid #F0D080; border-radius: var(--rs); padding: 10px 13px; margin-top: 10px; }
+.warn-box .wt { font-size: 10px; font-weight: 700; text-transform: uppercase; color: #854F0B; margin-bottom: 3px; }
+.warn-box p { font-size: 12px; color: #6B4200; line-height: 1.5; }
+
+.strip { display: grid; grid-template-columns: repeat(auto-fit,minmax(100px,1fr)); gap: 10px; margin-bottom: 1.4rem; }
+.sc { background: var(--card); border: 0.5px solid var(--border); border-radius: var(--rs); padding: 11px; text-align: center; }
+.sc .n { font-size: 15px; font-weight: 800; } .sc .l { font-size: 10px; color: var(--muted); margin-top: 2px; }
+.sc.ak .n { color: var(--ak); } .sc.hi .n { color: var(--hi); } .sc.gn .n { color: var(--gn); } .sc.am .n { color: var(--am); }
+
+/* COSTS TAB */
+.cost-hero { background: linear-gradient(135deg, #042C53, #0C447C); color: #fff; border-radius: var(--r); padding: 1.5rem; margin-bottom: 1.4rem; }
+.cost-hero h2 { font-size: 11px; font-weight: 700; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.8rem; }
+.cost-total { font-size: 2.2rem; font-weight: 800; letter-spacing: -1px; }
+.cost-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 1rem; }
+.cost-card { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); border-radius: var(--rs); padding: 12px 14px; }
+.cost-card .cn { font-size: 11px; font-weight: 700; opacity: 0.75; text-transform: uppercase; margin-bottom: 4px; }
+.cost-card .ca { font-size: 1.3rem; font-weight: 800; }
+.cost-card .cs { font-size: 11px; opacity: 0.65; margin-top: 2px; }
+
+.ctable { background: var(--card); border: 0.5px solid var(--border); border-radius: var(--r); overflow: hidden; margin-bottom: 1.4rem; }
+.ctable h3 { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; padding: 12px 14px; background: #fafaf8; border-bottom: 1px solid var(--border); }
+.ctable h3.ak { color: var(--ak); } .ctable h3.hi { color: var(--hi); }
+.ctable table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.ctable th { font-size: 10.5px; font-weight: 700; text-transform: uppercase; color: var(--muted); padding: 9px 14px; border-bottom: 1px solid var(--border); text-align: left; }
+.ctable td { padding: 11px 14px; border-bottom: 0.5px solid var(--border); vertical-align: top; }
+.ctable tr:last-child td { border-bottom: none; }
+.ctable .iname { font-weight: 600; display: block; }
+.ctable .isub { font-size: 11px; color: var(--muted); }
+.ctable .price { font-weight: 700; color: var(--ak); white-space: nowrap; }
+.ctable .price.hi { color: var(--hi); }
+.ctable tfoot td { font-weight: 800; border-top: 2px solid var(--border); border-bottom: none; background: #f0f4ff; padding: 12px 14px; }
+.pb { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
+.pb-am { background: var(--ak-l); color: var(--ak); }
+.pb-ya { background: var(--pu-l); color: var(--pu); }
+
+.settle { border-radius: var(--rs); padding: 12px 14px; margin-bottom: 8px; }
+.settle .sl { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 3px; }
+.settle .sa { font-size: 1.4rem; font-weight: 800; }
+.settle .sn { font-size: 11px; margin-top: 3px; }
+.settle.ak { background: var(--ak-l); }
+.settle.ak .sl { color: var(--ak); } .settle.ak .sa { color: #042C53; } .settle.ak .sn { color: #185FA5; }
+.settle.pu { background: var(--pu-l); }
+.settle.pu .sl { color: var(--pu); } .settle.pu .sa { color: #3B0764; } .settle.pu .sn { color: #5B21B6; }
+.settle.gn { background: var(--gn-l); }
+.settle.gn .sl { color: var(--gn); } .settle.gn .sa { color: #14532D; } .settle.gn .sn { color: #166534; }
+
+.note { text-align: center; font-size: 11px; color: var(--muted); padding: 1.5rem; }
+
+@media(max-width:600px){
+  .sec{padding:1rem;} .hero h1{font-size:1.6rem;} .tab{padding:10px 11px;font-size:12px;}
+  .st{width:52px;min-width:52px;font-size:10px;}
+  .ctable td:nth-child(2){display:none;} .ctable th:nth-child(2){display:none;}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>🏔 Alaska & 🌺 Hawaii 2026</h1>
+  <p>August 20 – September 6 · Ammar, Yazeed & Aziz · Master Itinerary v7</p>
+  <div class="pills">
+    <span class="pill">18 days</span>
+    <span class="pill">Alaska Aug 20–28</span>
+    <span class="pill">Kauai Aug 29–Sep 2</span>
+    <span class="pill">Maui Sep 2–5</span>
+    <span class="pill">Honolulu Sep 5–6</span>
+    <span class="pill">4 Alaska centerpieces</span>
+    <span class="pill">5 Hawaii centerpieces</span>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab ak" onclick="show('alaska',this)">🏔 Alaska</button>
+  <button class="tab hi" onclick="show('hawaii',this)">🌺 Kauai & Maui</button>
+  <button class="tab hn" onclick="show('honolulu',this)">🌆 Honolulu</button>
+  <button class="tab co" onclick="show('costs',this)">💰 Costs</button>
+</div>
+
+<!-- =================== ALASKA =================== -->
+<div class="sec on" id="alaska">
+
+<div class="strip">
+  <div class="sc ak"><div class="n">9</div><div class="l">Days Alaska</div></div>
+  <div class="sc ak"><div class="n">Aug 20–28</div><div class="l">Dates</div></div>
+  <div class="sc gn"><div class="n">4</div><div class="l">Centerpieces</div></div>
+  <div class="sc am"><div class="n">~700mi</div><div class="l">Total driving</div></div>
+</div>
+
+<!-- DAY 1 -->
+<div class="sh ak"><span class="bdg ak">Day 1</span><h2>Thursday August 20 — Fly to Anchorage</h2></div>
+<div class="dc conf op" id="a1">
+  <div class="dh" onclick="tog('a1')">
+    <div class="dn gn"><span class="s">Day</span><span class="b">1</span></div>
+    <div class="di"><div class="dl">Thu Aug 20</div><div class="dt">Arrive Anchorage — Rest Night</div><div class="ds">Late arrival · sleep · Turo pickup tomorrow morning</div></div>
+    <div class="ch">▼</div>
+  </div>
+  <div class="db">
+    <div class="sched">
+      <div class="sr"><div class="st gn">Depart</div><div class="sc-row"><div class="stl">Fly NYC → Anchorage</div><div class="sd">$519.80 for Ammar + Yazeed. Aziz on separate booking.</div><span class="tag booked">✅ Booked</span></div></div>
+      <div class="sr"><div class="st gn">10:30pm</div><div class="sc-row"><div class="stl">Land ANC — Take a taxi or rideshare to Airbnb</div><div class="sd">Turo SUV pickup is tomorrow morning Friday Aug 21. Tonight take a cab or Lyft to the Airbnb — 10 min, ~$15.</div><span class="tag warn-tag">⚠️ Turo pickup is Friday morning — not tonight</span></div></div>
+      <div class="sr"><div class="st gn">11:00pm</div><div class="sc-row"><div class="stl">Fred Meyer — 24hrs</div><div class="sd">Stock water, snacks, breakfast food. Open 24hrs.</div>
+      <a href="https://maps.google.com/?q=Fred+Meyer+Anchorage+AK" target="_blank" class="map-link">📍 Google Maps</a></div></div>
+      <div class="sr"><div class="st gn">11:30pm</div><div class="sc-row"><div class="stl">Check in · Sleep</div><div class="sd">Early start tomorrow — pick up Turo, then drive to Seward.</div></div></div>
+    </div>
+    <div class="sleep-box">
+      <div class="sl">🛏 Sleep — Night 1</div>
+      <div class="sa">Anchorage Airbnb · 2906 Aspen Drive, Anchorage, AK 99517</div>
+      <div class="sn">$208.09 paid by Ammar</div>
+    </div>
+    <a href="https://maps.google.com/?q=2906+Aspen+Drive+Anchorage+AK+99517" target="_blank" class="map-link" style="margin-top:8px;display:inline-flex;">📍 Airbnb on Maps</a>
+  </div>
+</div>
+
+<!-- DAY 2 -->
+<div class="sh ak"><span class="bdg ak">Day 2</span><h2>Friday August 21 — Pick up Turo · Drive to Seward</h2></div>
+<div class="dc conf" id="a2">
+  <div class="dh" onclick="tog('a2')">
+    <div class="dn ak"><span class="s">Day</span><span class="b">2</span></div>
+    <div class="di"><div class="dl">Fri Aug 21</div><div class="dt">Pick up Turo · Turnagain Arm · Exit Glacier · Seward</div><div class="ds">Turo pickup 360 W 76th Ave · 2.5hr scenic drive south</div></div>
+    <div class="ch">▼</div>
+  </div>
+  <div class="db">
+    <div class="sched">
+      <div class="sr"><div class="st ak">Morning</div><div class="sc-row"><div class="stl">Pick up Turo SUV</div><div class="sd">360 West 76th Avenue, Anchorage, AK 99518. Confirm exact pickup time with host. Fill gas immediately after pickup.</div>
+      <a href="https://maps.google.com/?q=360+West+76th+Avenue+Anchorage+AK+99518" target="_blank" class="map-link">📍 Turo Pickup</a>
+      <span class="tag warn-tag">⚠️ Confirm pickup time with host night before</span></div></div>
+      <div class="sr"><div class="st ak">9:00am</div><div class="sc-row"><div class="stl">Beluga Point Lookout</div><div class="sd">Beluga whales at low tide. Dall sheep on cliffs above. First wildlife of the trip.</div>
+      <a href="https://maps.google.com/?q=Beluga+Point+Lookout+Anchorage+AK" target="_blank" class="map-link">📍 Maps</a>
+      <span class="tag must">Belugas + Dall sheep — free</span></div></div>
+      <div class="sr"><div class="st ak">9:30am</div><div class="sc-row"><div class="stl">Bird Point — Bore Tide</div><div class="sd">Check boretidetimes.com the night before. Wall of water moving 15mph up the inlet.</div>
+      <a href="https://maps.google.com/?q=Bird+Point+Scenic+Overlook+Alaska" target="_blank" class="map-link">📍 Maps</a>
+      <span class="tag tip-tag">Check bore tide times night before</span></div></div>
+      <div class="sr"><div class="st ak">11:30am</div><div class="sc-row"><div class="stl">Arrive Seward — Check in</div><div class="sd">Confirm tomorrow's 8:30am cruise. Walk the harbor.</div>
+      <a href="https://maps.google.com/?q=Seward+Harbor+Alaska" target="_blank" class="map-link">📍 Seward Harbor</a></div></div>
+      <div class="sr"><div class="st ak">1:00pm</div><div class="sc-row"><div class="stl">Exit Glacier — Walk to the ice face</div><div class="sd">15 min from Willow Drive. Free. Trail goes right to the glacier face.</div>
+      <a href="https://maps.google.com/?q=Exit+Glacier+Kenai+Fjords+National+Park" target="_blank" class="map-link">📍 Maps</a>
+      <span class="tag must">Walk on a glacier — free</span></div></div>
+      <div class="sr"><div class="st ak">7:00pm</div><div class="sc-row"><div class="stl">Dinner + early bed</div><div class="sd">Lay out warmest layers. Cruise check-in 8am tomorrow.</div>
+      <span class="tag warn-tag">⚠️ Set alarm · cruise check-in 8am</span></div></div>
+    </div>
+    <div class="food-box"><h4>🍽 Seward food + coffee</h4><ul>
+      <li>🍽 <a href="https://maps.google.com/?q=The+Cookery+Seward+Alaska" target="_blank" class="map-link">📍 The Cookery</a> — best restaurant in Seward, book ahead</li>
+      <li>🍽 <a href="https://maps.google.com/?q=Ray's+Waterfront+Seward+Alaska" target="_blank" class="map-link">📍 Ray's Waterfront</a> — casual, harbor views, fresh seafood</li>
+      <li>☕ <a href="https://maps.google.com/?q=Resurrect+Art+Coffee+House+Seward+Alaska" target="_blank" class="map-link">📍 Resurrect Art Coffee House</a> — best coffee in Seward, converted church</li>
+    </ul></div>
+    <div class="sleep-box">
+      <div class="sl">🛏 Sleep — Nights 2–3</div>
+      <div class="sa">Seward Airbnb · 14694 Willow Drive, Seward, AK 99664</div>
+      <div class="sn">$749.55 paid by Ammar · 2 nights · 2 min from Major Marine dock</div>
+    </div>
+    <a href="https://maps.google.com/?q=14694+Willow+Drive+Seward+AK+99664" target="_blank" class="map-link" style="margin-top:8px;display:inline-flex;">📍 Airbnb on Maps</a>
+  </div>
+</div>
+
+<!-- DAY 3 -->
+<div class="sh ak"><span class="bdg ak">Day 3</span><h2>Saturday August 22 — Northwestern Fjords Cruise ⭐️</h2></div>
+<div class="dc star" id="a3">
+  <div class="dh" onclick="tog('a3')">
+    <div class="dn star"><span class="s">Day</span><span class="b">3</span></div>
+    <div class="di"><div class="dl">Sat Aug 22</div><div class="dt">🌟 CENTERPIECE #1 — Northwestern Fjords Cruise</div><div class="ds">Major Marine · 8:30am–5pm · 3 glaciers · orcas · humpbacks · $1,020.39</div></div>
+    <div class="ch">▼</div>
+  </div>
+  <div class="db">
+    <div class="sched">
+      <div class="sr"><div class="st star">8:00am</div><div class="sc-row"><div class="stl">Check in at Major Marine Tours dock</div><div class="sd">Harbor 360 Hotel dock — 2 min from Willow Drive. Dress in warmest layers: base + fleece + shell + hat + gloves + hand warmers.</div>
+      <a href="https://maps.google.com/?q=Major+Marine+Tours+Seward+Alaska" target="_blank" class="map-link">📍 Dock Location</a>
+      <a href="https://www.majormarine.com" target="_blank" class="web-link">🌐 majormarine.com</a></div></div>
+      <div class="sr"><div class="st star">8:30am</div><div class="sc-row"><div class="stl">Northwestern Fjords Cruise departs</div><div class="sd">58ft Viewfinder, max 36 passengers. Three tidewater glaciers including Northwestern. Wildlife: humpbacks, orcas, Steller sea lions, puffins, eagles. Breakfast + deli lunch included.</div>
+      <span class="tag ctr">⭐ Centerpiece #1</span><span class="tag booked">✅ $1,020.39 Ammar</span></div></div>
+      <div class="sr"><div class="st star">5:00pm</div><div class="sc-row"><div class="stl">Return · Pack tonight</div><div class="sd">Pack up Willow Drive tonight — checking out tomorrow after the kayak.</div>
+      <span class="tag warn-tag">⚠️ Pack tonight — checking out tomorrow</span></div></div>
+    </div>
+    <div class="sleep-box"><div class="sl">🛏 Sleep — Same Seward Airbnb (Night 3)</div><div class="sa">14694 Willow Drive, Seward AK 99664</div><div class="sn">Check out tomorrow after kayak</div></div>
+  </div>
+</div>
+
+<!-- DAY 4 -->
+<div class="sh ak"><span class="bdg ak">Day 4</span><h2>Sunday August 23 — Aialik Glacier Kayak ⭐️ → Homer</h2></div>
+<div class="dc star" id="a4">
+  <div class="dh" onclick="tog('a4')">
+    <div class="dn star"><span class="s">Day</span><span class="b">4</span></div>
+    <div class="di"><div class="dl">Sun Aug 23</div><div class="dt">🌟 CENTERPIECE #2 — Aialik Glacier Kayak → Homer</div><div class="ds">Sunny Cove · 7am–5:30pm · $1,691.61 · drive Homer after</div></div>
+    <div class="ch">▼</div>
+  </div>
+  <div class="db">
+    <div class="sched">
+      <div class="sr"><div class="st star">7:00am</div><div class="sc-row"><div class="stl">Aialik Bay Glacier Kayak — Sunny Cove Sea Kayaking</div><div class="sd">Water taxi to Aialik Bay. Paddle to glacier face at water level. Ice crashes feet from your kayak. Harbor seals on icebergs at eye level. The experience no boat can replicate.</div>
+      <a href="https://maps.google.com/?q=Sunny+Cove+Sea+Kayaking+Seward+Alaska" target="_blank" class="map-link">📍 Maps</a>
+      <a href="https://www.sunnycove.com" target="_blank" class="web-link">🌐 sunnycove.com</a>
+      <span class="tag ctr">⭐ Centerpiece #2</span><span class="tag booked">✅ $1,691.61 Ammar</span></div></div>
+      <div class="sr"><div class="st star">5:30pm</div><div class="sc-row"><div class="stl">Return — Eat + fill gas in Seward</div><div class="sd">Cold and hungry. Eat before driving. Fill gas — limited stations on Sterling Highway at night.</div>
+      <span class="tag warn-tag">⚠️ Fill gas in Seward before leaving</span></div></div>
+      <div class="sr"><div class="st star">6:00pm</div><div class="sc-row"><div class="stl">Drive to Homer — Sterling Highway (3.5hrs)</div><div class="sd">Moose on Sterling Highway at night — serious risk. Keep speed down, stay alert.</div>
+      <span class="tag warn-tag">⚠️ Moose on road at night — stay alert</span></div></div>
+      <div class="sr"><div class="st star">9:30pm</div><div class="sc-row"><div class="stl">Arrive Homer — Check in · sleep</div><div class="sd">Bear flight departs early tomorrow. Sleep is the priority.</div></div></div>
+    </div>
+    <div class="sleep-box">
+      <div class="sl">🛏 Sleep — Night 4</div>
+      <div class="sa">Homer Airbnb · 244 West Pioneer Avenue, Homer, AK 99603</div>
+      <div class="sn">$354.83 paid by Ammar · Near Spit + airport</div>
+    </div>
+    <a href="https://maps.google.com/?q=244+West+Pioneer+Avenue+Homer+AK+99603" target="_blank" class="map-link" style="margin-top:8px;display:inline-flex;">📍 Airbnb on Maps</a>
+  </div>
+</div>
+
+<!-- DAY 5 -->
+<div class="sh ak"><span class="bdg ak">Day 5</span><h2>Monday August 24 — Katmai Bear Viewing ⭐️ → Cooper Landing</h2></div>
+<div class="dc star" id="a5">
+  <div class="dh" onclick="tog('a5')">
+    <div class="dn star"><span class="s">Day</span><span class="b">5</span></div>
+    <div class="di"><div class="dl">Mon Aug 24</div><div class="dt">🌟 CENTERPIECE #3 — Katmai Bear Viewing → Cooper Landing</div><div class="ds">Emerald Air · $5,072.10 · 5hrs on ground · drive Cooper Landing after</div></div>
+    <div class="ch">▼</div>
+  </div>
+  <div class="db">
+    <div class="sched">
+      <div class="sr"><div class="st star">7:30am</div><div class="sc-row"><div class="stl">Homer Airport — Emerald Air Service</div><div class="sd">5 min from West Pioneer Ave. Arrive 30 min early. Strict weight check. No bear spray on plane.</div>
+      <a href="https://maps.google.com/?q=Homer+Airport+Alaska" target="_blank" class="map-link">📍 Homer Airport</a>
+      <a href="https://www.emeraldairservice.com" target="_blank" class="web-link">🌐 emeraldairservice.com</a>
+      <span class="tag warn-tag">⚠️ Confirm with Emerald Air night before</span></div></div>
+      <div class="sr"><div class="st star">8:00am</div><div class="sc-row"><div class="stl">Floatplane to Katmai National Park (1hr)</div><div class="sd">Over Cook Inlet, active volcanoes, glaciers, remote coastline. The flight itself is extraordinary.</div></div></div>
+      <div class="sr"><div class="st star">9:00am</div><div class="sc-row"><div class="stl">5 hours on the ground at Katmai</div><div class="sd">Brown bears 600–1,000lbs catching sockeye salmon feet from you. Late August peak salmon run. Cubs everywhere. 5hrs ground time — more than any other Homer operator.</div>
+      <span class="tag ctr">⭐ Centerpiece #3 — most extraordinary wildlife on earth</span><span class="tag booked">✅ $5,072.10 Ammar</span></div></div>
+      <div class="sr"><div class="st star">2:00pm</div><div class="sc-row"><div class="stl">Fly back to Homer · Homer Spit walk</div><div class="sd">Walk the Spit one last time. Halibut tacos from the fish shacks.</div>
+      <a href="https://maps.google.com/?q=Homer+Spit+Alaska" target="_blank" class="map-link">📍 Homer Spit</a></div></div>
+      <div class="sr"><div class="st star">4:30pm</div><div class="sc-row"><div class="stl">Drive to Cooper Landing (2.5hrs)</div><div class="sd">Fill gas before leaving Homer. Sterling Highway north along the Kenai River.</div></div></div>
+      <div class="sr"><div class="st star">7:00pm</div><div class="sc-row"><div class="stl">Arrive Cooper Landing — Gwin's Lodge dinner</div><div class="sd">Classic Alaska roadhouse on the Kenai River since 1952.</div>
+      <a href="https://maps.google.com/?q=Gwin's+Lodge+Cooper+Landing+Alaska" target="_blank" class="map-link">📍 Gwin's Lodge</a></div></div>
+    </div>
+    <div class="food-box"><h4>🍽 Homer food</h4><ul>
+      <li>🍽 <a href="https://maps.google.com/?q=Fat+Olives+Homer+Alaska" target="_blank" class="map-link">📍 Fat Olives</a> — best dinner in Homer, Mediterranean, reserve ahead</li>
+      <li>☕ <a href="https://maps.google.com/?q=Two+Sisters+Bakery+Homer+Alaska" target="_blank" class="map-link">📍 Two Sisters Bakery</a> — best breakfast + coffee in Homer</li>
+      <li>🐟 <a href="https://maps.google.com/?q=Homer+Spit+Fish+Shacks+Alaska" target="_blank" class="map-link">📍 Spit Fish Shacks</a> — halibut tacos straight off the boat</li>
+    </ul></div>
+    <div class="sleep-box">
+      <div class="sl">🛏 Sleep — Night 5</div>
+      <div class="sa">Cooper Landing Airbnb · 18523 Sterling Hwy, Cooper Landing, AK 99572</div>
+      <div class="sn">$233.94 paid by Ammar · On the Kenai River</div>
+    </div>
+    <a href="https://maps.google.com/?q=18523+Sterling+Hwy+Cooper+Landing+AK+99572" target="_blank" class="map-link" style="margin-top:8px;display:inline-flex;">📍 Airbnb on Maps</a>
+  </div>
+</div>
+
+<!-- DAY 6 -->
+<div class="sh ak"><span class="bdg ak">Day 6</span><h2>Tuesday August 25 — K2 Denali Flightseeing ⭐️</h2></div>
+<div class="dc star" id="a6">
+  <div class="dh" onclick="tog('a6')">
+    <div class="dn star"><span class="s">Day</span><span class="b">6</span></div>
+    <div class="di"><div class="dl">Tue Aug 25</div><div class="dt">🌟 CENTERPIECE #4 — K2 Top of the World + Glacier Landing</div><div class="ds">Cooper Landing → Talkeetna · K2 check-in 3:30pm · 4–6:30pm · $2,227.20</div></div>
+    <div class="ch">▼</div>
+  </div>
+  <div class="db">
+    <div class="sched">
+      <div class="sr"><div class="st star">10:00am</div><div class="sc-row"><div class="stl">Depart Cooper Landing → Talkeetna (2.5hrs)</div><div class="sd">Relaxed morning. Sterling Hwy north through Anchorage, then Parks Hwy north.</div></div></div>
+      <div class="sr"><div class="st star">12:30pm</div><div class="sc-row"><div class="stl">Arrive Talkeetna — Lunch + explore</div><div class="sd">Talkeetna Roadhouse for lunch. Historical Society Museum ($5).</div>
+      <a href="https://maps.google.com/?q=Talkeetna+Roadhouse+Alaska" target="_blank" class="map-link">📍 Roadhouse</a>
+      <a href="https://maps.google.com/?q=Talkeetna+Historical+Society+Museum+Alaska" target="_blank" class="map-link">📍 Museum</a></div></div>
+      <div class="sr"><div class="st star">3:30pm</div><div class="sc-row"><div class="stl">K2 Aviation check-in — Talkeetna Airport</div><div class="sd">Weight check, safety briefing, weather assessment. 30 min before 4pm departure.</div>
+      <a href="https://maps.google.com/?q=K2+Aviation+Talkeetna+Airport+Alaska" target="_blank" class="map-link">📍 K2 Aviation</a>
+      <a href="https://www.k2aviation.com" target="_blank" class="web-link">🌐 k2aviation.com</a>
+      <span class="tag warn-tag">⚠️ Arrive K2 by 3:30pm</span></div></div>
+      <div class="sr"><div class="st star">4:00pm</div><div class="sc-row"><div class="stl">Top of the World + Glacier Landing</div><div class="sd">Summit-level views of Denali (20,310ft), Mt. Foraker, Mt. Hunter. Kahiltna Glacier. Glacier landing: 15 minutes on the glacier surrounded by the Alaska Range. Silence. Incomprehensible scale.</div>
+      <span class="tag ctr">⭐ Centerpiece #4 — final Alaska experience</span><span class="tag booked">✅ $2,227.20 Ammar</span></div></div>
+      <div class="sr"><div class="st star">6:30pm</div><div class="sc-row"><div class="stl">Return · Dinner in Talkeetna</div><div class="sd">Denali Brewing Company for dinner. Four Alaska centerpieces complete.</div>
+      <a href="https://maps.google.com/?q=Denali+Brewing+Company+Talkeetna+Alaska" target="_blank" class="map-link">📍 Denali Brewing</a></div></div>
+    </div>
+    <div class="food-box"><h4>🍽 Talkeetna food + coffee</h4><ul>
+      <li>🍳 <a href="https://maps.google.com/?q=Talkeetna+Roadhouse+Alaska" target="_blank" class="map-link">📍 Talkeetna Roadhouse</a> — legendary breakfast + lunch, homemade everything</li>
+      <li>🍺 <a href="https://maps.google.com/?q=Denali+Brewing+Company+Talkeetna+Alaska" target="_blank" class="map-link">📍 Denali Brewing Co</a> — best dinner in town, great food</li>
+      <li>☕ <a href="https://maps.google.com/?q=Conscious+Coffee+Talkeetna+Alaska" target="_blank" class="map-link">📍 Conscious Coffee</a> — best coffee in Talkeetna</li>
+    </ul></div>
+    <div class="warn-box"><div class="wt">⚠️ Weather note</div><p>4pm has higher weather risk. If glacier landing cancelled, K2 refunds the difference. Aug 27 buffer day is the retry option.</p></div>
+    <div class="sleep-box">
+      <div class="sl">🛏 Sleep — Nights 6–7</div>
+      <div class="sa">Talkeetna Airbnb · Talkeetna, AK (address TBD)</div>
+      <div class="sn">$560.00 paid by Yazeed · 2 nights · Aug 25–27</div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 7 -->
+<div class="sh ak"><span class="bdg ak">Day 7</span><h2>Wednesday August 26 — Denali NP Day Trip</h2></div>
+<div class="dc flex" id="a7">
+  <div class="dh" onclick="tog('a7')">
+    <div class="dn gr"><span class="s">Day</span><span class="b">7</span></div>
+    <div class="di"><div class="dl">Wed Aug 26</div><div class="dt">Talkeetna → Denali NP Day Trip — Tentative 🥾</div><div class="ds">2hrs each way · Savage Alpine Trail · fall tundra colors</div></div>
+    <div class="ch">▼</div>
+  </div>
+  <div class="db">
+    <div class="sched">
+      <div class="sr"><div class="st gr">8:00am</div><div class="sc-row"><div class="stl">Talkeetna Roadhouse breakfast</div><div class="sd">Legendary breakfast. Fuel up before the hike.</div>
+      <a href="https://maps.google.com/?q=Talkeetna+Roadhouse+Alaska" target="_blank" class="map-link">📍 Maps</a></div></div>
+      <div class="sr"><div class="st gr">9:00am</div><div class="sc-row"><div class="stl">Drive to Denali NP entrance (2hrs)</div><div class="sd">$15/person entrance. Road closed past Mile 43 in 2026 (Pretty Rocks Landslide).</div>
+      <a href="https://maps.google.com/?q=Denali+National+Park+Visitor+Center+Alaska" target="_blank" class="map-link">📍 Park Entrance</a>
+      <span class="tag warn-tag">⚠️ Road closed past Mile 43 in 2026</span></div></div>
+      <div class="sr"><div class="st gr">11:00am</div><div class="sc-row"><div class="stl">Savage Alpine Trail</div><div class="sd">4 miles, moderate. Above treeline, sweeping Alaska Range views. Late August = peak fall tundra colors (gold and red). Caribou + Dall sheep common.</div>
+      <a href="https://maps.google.com/?q=Savage+Alpine+Trail+Denali+National+Park" target="_blank" class="map-link">📍 Trail</a>
+      <span class="tag must">Best accessible hike in 2026 · fall colors</span></div></div>
+      <div class="sr"><div class="st gr">2:30pm</div><div class="sc-row"><div class="stl">Drive back to Talkeetna (2hrs)</div><div class="sd">Stop at Denali Visitor Center on the way out — free with entry, 30 min.</div></div></div>
+      <div class="sr"><div class="st gr">5:00pm</div><div class="sc-row"><div class="stl">Evening free in Talkeetna</div><div class="sd">Walk the town, watch floatplanes land. Denali Brewing for dinner.</div></div></div>
+    </div>
+    <div class="alt-box ak"><h4>🥾 Alternative Denali hikes</h4><ul>
+      <li><a href="https://maps.google.com/?q=Horseshoe+Lake+Trail+Denali+National+Park" target="_blank" class="map-link">📍 Horseshoe Lake Trail</a> — easy 3mi, boreal forest, moose</li>
+      <li><a href="https://maps.google.com/?q=Savage+River+Loop+Denali+National+Park" target="_blank" class="map-link">📍 Savage River Loop</a> — flat 2mi, great mountain views</li>
+    </ul></div>
+    <div class="warn-box"><div class="wt">⚠️ Tentative</div><p>If K2 flight was cancelled Aug 25, this becomes the retry day. Drive to Talkeetna Airport and attempt the flight before heading to Denali.</p></div>
+  </div>
+</div>
+
+<!-- DAY 8 -->
+<div class="sh ak"><span class="bdg ak">Day 8</span><h2>Thursday August 27 — Buffer Day → Anchorage</h2></div>
+<div class="dc flex" id="a8">
+  <div class="dh" onclick="tog('a8')">
+    <div class="dn ak"><span class="s">Day</span><span class="b">8</span></div>
+    <div class="di"><div class="dl">Thu Aug 27</div><div class="dt">Buffer Day · Drive Anchorage · Final Alaska Dinner</div><div class="ds">Flex day · Tony Knowles Trail · Simon & Seafort's</div></div>
+    <div class="ch">▼</div>
+  </div>
+  <div class="db">
+    <div class="sched">
+      <div class="sr"><div class="st ak">Morning</div><div class="sc-row"><div class="stl">Flex — Mahay's Jet Boat optional</div><div class="sd">Mahay's Riverboat jet boat on Susitna River — ~$60/person, 2hrs, wildlife + gold rush history.</div>
+      <a href="https://maps.google.com/?q=Mahay's+Riverboat+Service+Talkeetna+Alaska" target="_blank" class="map-link">📍 Mahay's</a>
+      <span class="tag optional">Optional · $60/person</span></div></div>
+      <div class="sr"><div class="st ak">Midday</div><div class="sc-row"><div class="stl">Drive Talkeetna → Anchorage (2.5hrs)</div><div class="sd">Stop at Iditarod HQ in Wasilla — free, 20 min, meet actual sled dogs.</div>
+      <a href="https://maps.google.com/?q=Iditarod+Trail+Headquarters+Wasilla+Alaska" target="_blank" class="map-link">📍 Iditarod HQ</a>
+      <span class="tag tip-tag">Free · sled dogs · 20 min</span></div></div>
+      <div class="sr"><div class="st ak">4:00pm</div><div class="sc-row"><div class="stl">Tony Knowles Coastal Trail</div><div class="sd">11-mile paved trail along Cook Inlet. Alaska Range views. Best free activity in Anchorage.</div>
+      <a href="https://maps.google.com/?q=Tony+Knowles+Coastal+Trail+Anchorage+Alaska" target="_blank" class="map-link">📍 Trail</a>
+      <span class="tag must">Best free thing in Anchorage</span></div></div>
+      <div class="sr"><div class="st ak">7:00pm</div><div class="sc-row"><div class="stl">Final Alaska dinner — Simon & Seafort's</div><div class="sd">Anchorage institution. Seafood, steaks, Cook Inlet views. Last Alaska meal.</div>
+      <a href="https://maps.google.com/?q=Simon+and+Seafort's+Anchorage+Alaska" target="_blank" class="map-link">📍 Simon & Seafort's</a></div></div>
+    </div>
+    <div class="sleep-box">
+      <div class="sl">🛏 Sleep — Night 8</div>
+      <div class="sa">Anchorage Airbnb · 2906 Aspen Drive, AK 99517</div>
+      <div class="sn">$208.09 paid by Ammar · Same as Night 1</div>
+    </div>
+    <a href="https://maps.google.com/?q=2906+Aspen+Drive+Anchorage+AK+99517" target="_blank" class="map-link" style="margin-top:8px;display:inline-flex;">📍 Airbnb on Maps</a>
+  </div>
+</div>
+
+<!-- DAY 9 -->
+<div class="sh ak"><span class="bdg ak">Day 9</span><h2>Friday August 28 — Final Anchorage Day · Fly Hawaii</h2></div>
+<div class="dc conf" id="a9">
+  <div class="dh" onclick="tog('a9')">
+    <div class="dn ak"><span class="s">Day</span><span class="b">9</span></div>
+    <div class="di"><div class="dl">Fri Aug 28</div><div class="dt">Anchorage Chill · Return Turo · Fly ANC→HNL 8:20pm</div><div class="ds">Shopping · Ship Creek · repack · fly Hawaii</div></div>
+    <div class="ch">▼</div>
+  </div>
+  <div class="db">
+    <div class="sched">
+      <div class="sr"><div class="st ak">Morning</div><div class="sc-row"><div class="stl">Slow morning — Repack for Hawaii</div><div class="sd">Swap Alaska cold layers for Hawaii lighter clothes. Return Turo to 360 W 76th Ave.</div>
+      <a href="https://maps.google.com/?q=360+West+76th+Avenue+Anchorage+AK+99518" target="_blank" class="map-link">📍 Turo Return</a>
+      <span class="tag warn-tag">⚠️ Return Turo today</span></div></div>
+      <div class="sr"><div class="st ak">11:00am</div><div class="sc-row"><div class="stl">Downtown shopping</div><div class="sd">REI for last Hawaii gear. Ulu Factory for Alaska souvenirs. 10th & M Seafoods for smoked salmon.</div>
+      <a href="https://maps.google.com/?q=REI+Anchorage+Alaska" target="_blank" class="map-link">📍 REI</a>
+      <a href="https://maps.google.com/?q=Ulu+Factory+Anchorage+Alaska" target="_blank" class="map-link">📍 Ulu Factory</a>
+      <a href="https://maps.google.com/?q=10th+and+M+Seafoods+Anchorage+Alaska" target="_blank" class="map-link">📍 10th & M Seafoods</a></div></div>
+      <div class="sr"><div class="st ak">1:00pm</div><div class="sc-row"><div class="stl">Ship Creek — Silver salmon in downtown</div><div class="sd">Surreal. Free. Silver salmon in an urban stream in downtown Anchorage.</div>
+      <a href="https://maps.google.com/?q=Ship+Creek+Anchorage+Alaska" target="_blank" class="map-link">📍 Ship Creek</a>
+      <span class="tag must">Free · surreal</span></div></div>
+      <div class="sr"><div class="st ak">5:45pm</div><div class="sc-row"><div class="stl">Head to ANC airport</div><div class="sd">30 min from downtown. Check in 2.5hrs before 8:20pm departure.</div>
+      <a href="https://maps.google.com/?q=Ted+Stevens+Anchorage+International+Airport" target="_blank" class="map-link">📍 ANC Airport</a>
+      <span class="tag warn-tag">⚠️ Arrive airport by 5:45pm</span></div></div>
+      <div class="sr"><div class="st ak">8:20pm</div><div class="sc-row"><div class="stl">✈️ Fly ANC → HNL · Arrives 8:20pm</div><div class="sd">Alaska done. Go straight to Best Western near HNL — fly to Kauai tomorrow 8:30am.</div>
+      <span class="tag booked">✅ $769.80 Ammar</span></div></div>
+    </div>
+    <div class="food-box"><h4>🍽 Anchorage final day</h4><ul>
+      <li>☕ <a href="https://maps.google.com/?q=Snow+City+Cafe+Anchorage+Alaska" target="_blank" class="map-link">📍 Snow City Cafe</a> — best breakfast in Anchorage</li>
+      <li>☕ <a href="https://maps.google.com/?q=Kaladi+Brothers+Coffee+Anchorage" target="_blank" class="map-link">📍 Kaladi Brothers Coffee</a> — Alaska's best local coffee chain</li>
+      <li>🍽 <a href="https://maps.google.com/?q=Simon+and+Seafort's+Anchorage+Alaska" target="_blank" class="map-link">📍 Simon & Seafort's</a> — final Alaska dinner</li>
+      <li>🐟 <a href="https://maps.google.com/?q=10th+and+M+Seafoods+Anchorage" target="_blank" class="map-link">📍 10th & M Seafoods</a> — smoked salmon to take home</li>
+    </ul></div>
+  </div>
+</div>
+
+</div><!-- end alaska -->
+
+<!-- =================== HAWAII =================== -->
+<div class="sec" id="hawaii">
+
+<div class="strip">
+  <div class="sc hi"><div class="n">Kauai</div><div class="l">Aug 29–Sep 2</div></div>
+  <div class="sc hi"><div class="n">Maui</div><div class="l">Sep 2–5</div></div>
+  <div class="sc gn"><div class="n">5</div><div class="l">Centerpieces</div></div>
+  <div class="sc am"><div class="n">Princeville</div><div class="l">Kauai base</div></div>
+</div>
+
+<!-- HNL LAYOVER -->
+<div class="sh hi"><span class="bdg hi">Layover</span><h2>Friday August 28 — Arrive Honolulu · Sleep Only</h2></div>
+<div class="dc conf" id="h0">
+  <div class="dh" onclick="tog('h0')">
+    <div class="dn hi"><span class="s">Aug</span><span class="b">28</span></div>
+    <div class="di"><div class="dl">Fri Aug 28</div><div class="dt">Arrive HNL 8:20pm — Sleep Only</div><div class="ds">Transit night · fly Kauai 8:30am tomorrow</div></div>
+    <div class="ch">▼</div>
+  </div>
+  <div class="db">
+    <div class="sched">
+      <div class="sr"><div class="st hi">8:20pm</div><div class="sc-row"><div class="stl">Land HNL — Straight to hotel</div><div class="sd">No exploring. Sleep.</div>
+      <a href="https://maps.google.com/?q=Daniel+K+Inouye+International+Airport+Honolulu" target="_blank" class="map-link hi">📍 HNL Airport</a></div></div>
+      <div class="sr"><div class="st hi">9:00pm</div><div class="sc-row"><div class="stl">Check in · Set two alarms for 6:30am</div><div class="sd">Leave hotel by 7:00am for 8:30am HNL→LIH flight.</div>
+      <span class="tag warn-tag">⚠️ Set two alarms · leave hotel 7am</span></div></div>
+    </div>
+    <div class="sleep-box">
+      <div class="sl">🛏 Sleep — Layover Night</div>
+      <div class="sa">Best Western The Plaza Hotel · Honolulu Airport</div>
+      <div class="sn">$178.47 paid by Ammar · Near HNL</div>
+    </div>
+    <a href="https://maps.google.com/?q=Best+Western+The+Plaza+Hotel+Honolulu+Airport" target="_blank" class="map-link hi" style="margin-top:8px;display:inline-flex;">📍 Hotel on Maps</a>
+  </div>
+</div>
+
+<!-- KAUAI DAY 1 -->
+<div class="sh hi"><span class="bdg hi">Kauai Day 1</span><h2>Saturday August 29 — Helicopter + Arrive North Shore</h2></div>
+<div class="dc star" id="h1">
+  <div class="dh" onclick="tog('h1')">
+    <div class="dn star"><span class="s">Aug</span><span class="b">29</span></div>
+    <div class="di"><div class="dl">Sat Aug 29</div><div class="dt">🚁 Mauna Loa Helicopter · Kauai · Hanalei Bay</div><div class="ds">Land LIH 9:10am · helicopter 10:35am · north shore</div></div>
+    <div class="ch">▼</div>
+  </div>
+  <div class="db">
+    <div class="sched">
+      <div class="sr"><div class="st star">8:30am</div><div class="sc-row"><div class="stl">Fly HNL → LIH (AS1033)</div><div class="sd">Departs 8:30am, arrives 9:10am. Alaska operated as Hawaiian Airlines.</div>
+      <span class="tag booked">✅ $254 Ammar</span></div></div>
+      <div class="sr"><div class="st star">9:10am</div><div class="sc-row"><div class="stl">Land LIH · Pick up Sixt car · Head to Jack Harter</div><div class="sd">Pick up Sixt rental car first (res. 9737911191) then drive to Jack Harter at 4231 Ahukini Road, Lihue — right at the airport. Check-in is 10:15am for 11am flight.</div>
+      <a href="https://maps.google.com/?q=4231+Ahukini+Road+Lihue+Hawaii+96766" target="_blank" class="map-link hi">📍 Jack Harter HQ</a>
+      <a href="https://www.helicopters-kauai.com" target="_blank" class="web-link">🌐 helicopters-kauai.com</a>
+      <span class="tag booked">✅ Sixt $218.60 Ammar</span>
+      <span class="tag warn-tag">⚠️ Check-in by 10:15am at 4231 Ahukini Rd</span></div></div>
+      <div class="sr"><div class="st star">10:15am</div><div class="sc-row"><div class="stl">Jack Harter Helicopter — Check-in</div><div class="sd">The original Kauai helicopter tour company since 1962. Hughes 500 aircraft — max 4 passengers, no bad seat, everyone has equal unobstructed views. 60–65 minute tour.</div></div></div>
+      <div class="sr"><div class="st star">11:00am</div><div class="sc-row"><div class="stl">🚁 Jack Harter Doors-Off Helicopter</div><div class="sd">Na Pali Coast, Waimea Canyon, Hanalei Valley, Mt Waialeale, inaccessible waterfalls falling into the ocean. 60–65 minutes. The original and best Kauai helicopter tour. You see Na Pali from the air BEFORE hiking it tomorrow and boating Monday — air → land → sea in perfect order.</div>
+      <span class="tag ctr">⭐ Hawaii Centerpiece #1</span><span class="tag booked">✅ $1,462.80 Ammar</span></div></div>
+      <div class="sr"><div class="st star">12:15pm</div><div class="sc-row"><div class="stl">Return · Drive north to Princeville</div><div class="sd">Stop at Wailua Falls on the way — free, 5 min roadside stop, beautiful 80ft twin waterfall.</div>
+      <a href="https://maps.google.com/?q=Wailua+Falls+Kauai+Hawaii" target="_blank" class="map-link hi">📍 Wailua Falls</a></div></div>
+      <div class="sr"><div class="st star">1:00pm</div><div class="sc-row"><div class="stl">Drive to Princeville · Check in Airbnb</div><div class="sd">3880 Wyllie Rd, Princeville. 45 min from LIH.</div>
+      <a href="https://maps.google.com/?q=3880+Wyllie+Rd+Princeville+HI+96722" target="_blank" class="map-link hi">📍 Airbnb on Maps</a></div></div>
+      <div class="sr"><div class="st star">3:00pm</div><div class="sc-row"><div class="stl">Hanalei Bay — Swim + settle in</div><div class="sd">Two-mile crescent bay. Snorkel the far right near the bluffs. Turtles + monk seals common.</div>
+      <a href="https://maps.google.com/?q=Hanalei+Bay+Kauai+Hawaii" target="_blank" class="map-link hi">📍 Hanalei Bay</a>
+      <span class="tag must">One of Hawaii's great beaches</span></div></div>
+      <div class="sr"><div class="st star">6:00pm</div><div class="sc-row"><div class="stl">Hanalei Pier — Sunset</div><div class="sd">The postcard of Kauai. Best sunset on the north shore.</div>
+      <a href="https://maps.google.com/?q=Hanalei+Pier+Kauai+Hawaii" target="_blank" class="map-link hi">📍 Hanalei Pier</a></div></div>
+    </div>
+    <div class="food-box"><h4>🍽 Kauai north shore food + coffee</h4><ul>
+      <li>🍽 <a href="https://maps.google.com/?q=Bar+Acuda+Hanalei+Kauai" target="_blank" class="map-link hi">📍 Bar Acuda</a> — best dinner on north shore, small plates, reserve ahead</li>
+      <li>🌺 <a href="https://maps.google.com/?q=Hanalei+Taro+and+Juice+Co+Kauai" target="_blank" class="map-link hi">📍 Hanalei Taro & Juice Co</a> — local Hawaiian-owned, excellent lunch</li>
+      <li>☕ <a href="https://maps.google.com/?q=Hanalei+Wake-Up+Cafe+Kauai" target="_blank" class="map-link hi">📍 Hanalei Wake-Up Cafe</a> — best breakfast north shore</li>
+      <li>🍧 <a href="https://maps.google.com/?q=Wishing+Well+Shave+Ice+Hanalei+Kauai" target="_blank" class="map-link hi">📍 Wishing Well Shave Ice</a> — legendary, cash only</li>
+      <li>🍽 <a href="https://maps.google.com/?q=Postcards+Cafe+Hanalei+Kauai" target="_blank" class="map-link hi">📍 Postcards Cafe</a> — excellent dinner, Hanalei town</li>
+    </ul></div>
+    <div class="sleep-box">
+      <div class="sl">🛏 Sleep — Nights 1–4 Kauai</div>
+      <div class="sa">Princeville Airbnb · 3880 Wyllie Rd, Princeville, HI 96722</div>
+      <div class="sn">$1,282.26 paid by Ammar · Aug 29–Sep 2 · 4 nights</div>
+    </div>
+  </div>
+</div>
+
+<!-- KAUAI DAY 2 -->
+<div class="sh hi"><span class="bdg hi">Kauai Day 2</span><h2>Sunday August 30 — Kalalau Trail</h2></div>
+<div class="dc star" id="h2">
+  <div class="dh" onclick="tog('h2')">
+    <div class="dn star"><span class="s">Aug</span><span class="b">30</span></div>
+    <div class="di"><div class="dl">Sun Aug 30</div><div class="dt">🌟 Kalalau Trail — Hanakāpīʻai Beach + Falls</div><div class="ds">Shuttle 7am Makai Golf Club · 8mi round trip · full day</div></div>
+    <div class="ch">▼</div>
+  </div>
+  <div class="db">
+    <div class="sched">
+      <div class="sr"><div class="st star">6:30am</div><div class="sc-row"><div class="stl">Wake up + eat before shuttle</div><div class="sd">Eat a proper breakfast. Pack: 2L water each, snacks, hiking poles, waterproof shoes, sun protection.</div>
+      <span class="tag warn-tag">⚠️ Bring 2L water each + snacks + poles</span></div></div>
+      <div class="sr"><div class="st star">7:00am</div><div class="sc-row"><div class="stl">Haena Shuttle — Princeville Makai Golf Club</div><div class="sd">Shuttle drops you at Ke'e Beach trailhead — start of Kalalau Trail.</div>
+      <a href="https://maps.google.com/?q=Princeville+Makai+Golf+Club+Kauai+Hawaii" target="_blank" class="map-link hi">📍 Shuttle Pickup</a>
+      <a href="https://www.gohaena.com" target="_blank" class="web-link">🌐 gohaena.com</a>
+      <span class="tag booked">✅ $135 Ammar</span></div></div>
+      <div class="sr"><div class="st star">7:30am</div><div class="sc-row"><div class="stl">Kalalau Trail begins — Ke'e Beach trailhead</div><div class="sd">One of the most dramatic hikes in Hawaii. Steep, muddy, raw. Coastal cliff views from the start.</div>
+      <a href="https://maps.google.com/?q=Ke'e+Beach+Kauai+Hawaii" target="_blank" class="map-link hi">📍 Trailhead</a></div></div>
+      <div class="sr"><div class="st star">9:30am</div><div class="sc-row"><div class="stl">Hanakāpīʻai Beach (2mi)</div><div class="sd">Wild remote beach framed by 2,000ft Na Pali cliffs. NO swimming — dangerous current.</div>
+      <span class="tag warn-tag">⚠️ No swimming — dangerous current</span></div></div>
+      <div class="sr"><div class="st star">9:45am</div><div class="sc-row"><div class="stl">Continue to Hanakāpīʻai Falls (+2mi inland)</div><div class="sd">Jungle, stream crossings, elephant grass. 300ft waterfall with swimming pool at base. Do not skip this.</div>
+      <span class="tag must">Do the falls — don't turn back at beach</span></div></div>
+      <div class="sr"><div class="st star">11:30am</div><div class="sc-row"><div class="stl">Hanakāpīʻai Falls — Swim + rest + lunch</div><div class="sd">Swim in the pool beneath a 300ft waterfall in a jungle valley. One of the most spectacular settings in Hawaii.</div></div></div>
+      <div class="sr"><div class="st star">1:30pm</div><div class="sc-row"><div class="stl">Hike back to trailhead (4mi)</div><div class="sd">Allow 2.5hrs. Downhill sections slippery when wet — take your time.</div></div></div>
+      <div class="sr"><div class="st star">4:00pm</div><div class="sc-row"><div class="stl">Shuttle back to Princeville</div><div class="sd">Shower. Rest. Light dinner at the Airbnb or Hanalei.</div></div></div>
+    </div>
+    <div class="warn-box"><div class="wt">⚠️ Trail notes</div><p>Waterproof shoes essential — stream crossings guaranteed. Hiking poles strongly recommended for descent. Don't swim at Hanakāpīʻai Beach regardless of conditions. Turn back if stream crossings are dangerously high after rain.</p></div>
+  </div>
+</div>
+
+<!-- KAUAI DAY 3 -->
+<div class="sh hi"><span class="bdg hi">Kauai Day 3</span><h2>Monday August 31 — Na Pali by Sea</h2></div>
+<div class="dc star" id="h3">
+  <div class="dh" onclick="tog('h3')">
+    <div class="dn star"><span class="s">Aug</span><span class="b">31</span></div>
+    <div class="di"><div class="dl">Mon Aug 31</div><div class="dt">🌟 Captain Andy's Na Pali Star Snorkel BBQ Sail</div><div class="ds">Check-in 7:15am · Port Allen · 5.5hrs · BBQ lunch · $883.05</div></div>
+    <div class="ch">▼</div>
+  </div>
+  <div class="db">
+    <div class="sched">
+      <div class="sr"><div class="st star">6:00am</div><div class="sc-row"><div class="stl">Depart Princeville for Port Allen (1hr)</div><div class="sd">Take Dramamine the night before AND morning of. Non-negotiable.</div>
+      <span class="tag warn-tag">⚠️ Take Dramamine night before + morning of</span></div></div>
+      <div class="sr"><div class="st star">7:15am</div><div class="sc-row"><div class="stl">Captain Andy's — Check in Port Allen Harbor</div><div class="sd">65ft Star Class catamaran. Operating since 1983 — 40+ years of Na Pali expertise.</div>
+      <a href="https://maps.google.com/?q=Port+Allen+Harbor+Kauai+Hawaii" target="_blank" class="map-link hi">📍 Port Allen Harbor</a>
+      <a href="https://www.napali.com" target="_blank" class="web-link">🌐 napali.com</a>
+      <span class="tag booked">✅ $883.05 Ammar</span></div></div>
+      <div class="sr"><div class="st star">7:30am</div><div class="sc-row"><div class="stl">Na Pali Star Snorkel BBQ Sail departs</div><div class="sd">5.5hrs. 17 miles of fluted emerald cliffs up to 4,000ft. Snorkeling at the cliffs. Spinner dolphins + sea turtles. Chef-made BBQ lunch + open bar. You saw these cliffs from air Saturday, hiked them Sunday — now from the water. Three perspectives complete.</div>
+      <span class="tag ctr">⭐ Hawaii Centerpiece #2</span></div></div>
+      <div class="sr"><div class="st star">1:00pm</div><div class="sc-row"><div class="stl">Return Port Allen · Optional Waimea Canyon</div><div class="sd">Waimea Canyon is 20 min from Port Allen — worth a detour if energy allows.</div>
+      <a href="https://maps.google.com/?q=Waimea+Canyon+State+Park+Kauai" target="_blank" class="map-link hi">📍 Waimea Canyon</a>
+      <span class="tag optional">Optional · on the way back</span></div></div>
+    </div>
+    <div class="alt-box hi"><h4>🌅 Salt Pond Beach — on the way back</h4><ul>
+      <li><a href="https://maps.google.com/?q=Salt+Pond+Beach+Park+Kauai+Hawaii" target="_blank" class="map-link hi">📍 Salt Pond Beach</a> — local beach, sea turtles, no tourists, 5 min from Port Allen</li>
+    </ul></div>
+  </div>
+</div>
+
+<!-- KAUAI DAY 4 -->
+<div class="sh hi"><span class="bdg hi">Kauai Day 4</span><h2>Tuesday September 1 — Free Day</h2></div>
+<div class="dc flex" id="h4">
+  <div class="dh" onclick="tog('h4')">
+    <div class="dn gr"><span class="s">Sep</span><span class="b">1</span></div>
+    <div class="di"><div class="dl">Tue Sep 1</div><div class="dt">Free Day — Choose Your Own Adventure</div><div class="ds">No fixed plan · options below · decide on the day</div></div>
+    <div class="ch">▼</div>
+  </div>
+  <div class="db">
+    <div class="alt-box hi"><h4>🌿 Option A — Secret Falls Kayak + Waimea Canyon</h4><ul>
+      <li><a href="https://maps.google.com/?q=Wailua+River+Kayak+Kauai+Hawaii" target="_blank" class="map-link hi">📍 Wailua River Kayak</a> — 8am · paddle 2mi + hike to 150ft waterfall with swimming hole · 4–5hrs · ~$35–50/person</li>
+      <li><a href="https://maps.google.com/?q=Waimea+Canyon+State+Park+Kauai" target="_blank" class="map-link hi">📍 Waimea Canyon</a> — afternoon · "Grand Canyon of the Pacific" · 3,600ft deep · free lookout</li>
+      <li><a href="https://maps.google.com/?q=Kokee+State+Park+Kauai+Hawaii" target="_blank" class="map-link hi">📍 Kalalau Valley Lookout</a> — Kokee State Park · one of the best views in Hawaii</li>
+    </ul></div>
+    <div class="alt-box hi"><h4>🏖 Option B — Beach Day North Shore</h4><ul>
+      <li><a href="https://maps.google.com/?q=Tunnels+Beach+Kauai+Hawaii" target="_blank" class="map-link hi">📍 Tunnels Beach (Haena)</a> — excellent snorkeling, less crowded than Ke'e, turtles</li>
+      <li><a href="https://maps.google.com/?q=Limahuli+Garden+Kauai+Hawaii" target="_blank" class="map-link hi">📍 Limahuli Garden</a> — one of the most beautiful gardens in the world · $25/person</li>
+      <li><a href="https://maps.google.com/?q=Anini+Beach+Kauai+Hawaii" target="_blank" class="map-link hi">📍 Anini Beach</a> — flat calm water, great swimming, local vibe</li>
+    </ul></div>
+    <div class="alt-box hi"><h4>🚗 Option C — Full Waimea Canyon + Kokee Day</h4><ul>
+      <li><a href="https://maps.google.com/?q=Waimea+Canyon+State+Park+Kauai" target="_blank" class="map-link hi">📍 Waimea Canyon Trail</a> — 3.5mi into the canyon, dramatic red walls</li>
+      <li><a href="https://maps.google.com/?q=Kokee+State+Park+Kauai+Hawaii" target="_blank" class="map-link hi">📍 Kokee State Park</a> — highland plateau, redwood forest, native birds</li>
+      <li><a href="https://maps.google.com/?q=Kalalau+Valley+Lookout+Kauai" target="_blank" class="map-link hi">📍 Kalalau Valley Lookout</a> — Na Pali cliffs from above, top 5 views in Hawaii</li>
+    </ul></div>
+    <div class="warn-box"><div class="wt">⚠️ Sep 2 departure</div><p>LIH→OGG departs 9:26am. Leave Princeville by 7:30am. Return Sixt car at LIH. Pack bags tonight.</p></div>
+  </div>
+</div>
+
+<!-- MAUI DAY 1 -->
+<div class="sh hi"><span class="bdg hi">Maui Day 1</span><h2>Wednesday September 2 — Fly to Maui · Iao Valley · Settle</h2></div>
+<div class="dc conf" id="h5">
+  <div class="dh" onclick="tog('h5')">
+    <div class="dn hi"><span class="s">Sep</span><span class="b">2</span></div>
+    <div class="di"><div class="dl">Wed Sep 2</div><div class="dt">Fly LIH→OGG · Iao Valley · Kihei settle in</div><div class="ds">Land 10am · Iao Valley 10:30am · Keawakapu sunset</div></div>
+    <div class="ch">▼</div>
+  </div>
+  <div class="db">
+    <div class="sched">
+      <div class="sr"><div class="st hi">7:30am</div><div class="sc-row"><div class="stl">Leave Princeville · Return Sixt car at LIH</div><div class="sd">45 min drive to Lihue. Return car. Check in for LIH→OGG.</div>
+      <span class="tag warn-tag">⚠️ Leave Princeville by 7:30am</span></div></div>
+      <div class="sr"><div class="st hi">9:26am</div><div class="sc-row"><div class="stl">Fly LIH → OGG (Maui)</div><div class="sd">Arrive Kahului ~10:10am. Pick up Jeep Wrangler immediately.</div>
+      <span class="tag booked">✅ $206.70 Ammar</span></div></div>
+      <div class="sr"><div class="st hi">10:10am</div><div class="sc-row"><div class="stl">Pick up Jeep Wrangler 4WD at OGG</div><div class="sd">Perfect for Road to Hana back road and La Perouse lava fields.</div>
+      <a href="https://maps.google.com/?q=Kahului+Airport+Maui+Hawaii" target="_blank" class="map-link hi">📍 OGG Airport</a>
+      <span class="tag booked">✅ $270.16 Ammar</span></div></div>
+      <div class="sr"><div class="st hi">10:30am</div><div class="sc-row"><div class="stl">Iao Valley State Monument (10:30am–12pm)</div><div class="sd">Lush green valley with Iao Needle — 2,250ft volcanic spire. Easy 0.8mi paved trail. 20 min from OGG, directly on way to Kihei.</div>
+      <a href="https://maps.google.com/?q=Iao+Valley+State+Monument+Maui+Hawaii" target="_blank" class="map-link hi">📍 Iao Valley</a>
+      <a href="https://gostateparks.hawaii.gov/iao-valley" target="_blank" class="web-link">🌐 gostateparks.hawaii.gov</a>
+      <span class="tag booked">✅ $25.65 Ammar</span></div></div>
+      <div class="sr"><div class="st hi">12:30pm</div><div class="sc-row"><div class="stl">Drive to Kihei · Check in Airbnb</div><div class="sd">South Kihei / Kamaole area. Stock up at Safeway on South Kihei Road.</div>
+      <a href="https://maps.google.com/?q=2387+S+Kihei+Rd+Kihei+HI+96753" target="_blank" class="map-link hi">📍 Airbnb on Maps</a>
+      <a href="https://maps.google.com/?q=Safeway+Kihei+Maui+Hawaii" target="_blank" class="map-link hi">📍 Safeway</a></div></div>
+      <div class="sr"><div class="st hi">4:00pm</div><div class="sc-row"><div class="stl">Keawakapu Beach — Sunset swim</div><div class="sd">Beautiful south Kihei beach. Turtles in the afternoon. Perfect arrival day beach.</div>
+      <a href="https://maps.google.com/?q=Keawakapu+Beach+Kihei+Maui" target="_blank" class="map-link hi">📍 Keawakapu Beach</a></div></div>
+      <div class="sr"><div class="st hi">7:00pm</div><div class="sc-row"><div class="stl">Dinner · Early bed</div><div class="sd">2:30am alarm tomorrow for Haleakala.</div>
+      <span class="tag warn-tag">⚠️ Early bed — 2:30am alarm tomorrow</span></div></div>
+    </div>
+    <div class="food-box"><h4>🍽 Maui food + coffee — Kihei</h4><ul>
+      <li>🍳 <a href="https://maps.google.com/?q=Kihei+Caffe+Maui+Hawaii" target="_blank" class="map-link hi">📍 Kihei Caffe</a> — best breakfast in Kihei, cash only, arrive early</li>
+      <li>☕ <a href="https://maps.google.com/?q=Maui+Coffee+Roasters+Kihei" target="_blank" class="map-link hi">📍 Maui Coffee Roasters</a> — best coffee in south Maui</li>
+      <li>🍽 <a href="https://maps.google.com/?q=Cafe+Mambo+Kihei+Maui" target="_blank" class="map-link hi">📍 Cafe Mambo</a> — best casual dinner in Kihei, Mediterranean</li>
+      <li>🍽 <a href="https://maps.google.com/?q=South+Shore+Tiki+Lounge+Kihei+Maui" target="_blank" class="map-link hi">📍 South Shore Tiki Lounge</a> — casual, fun, good food</li>
+      <li>🌺 <a href="https://maps.google.com/?q=Coconut's+Fish+Cafe+Kihei+Maui" target="_blank" class="map-link hi">📍 Coconut's Fish Cafe</a> — excellent fish tacos</li>
+    </ul></div>
+    <div class="sleep-box">
+      <div class="sl">🛏 Sleep — Nights 1–3 Maui</div>
+      <div class="sa">Kihei Airbnb · 2387 S Kihei Rd, Kihei, HI 96753</div>
+      <div class="sn">$1,043.38 paid by Ammar · Sep 2–5 · 3 nights</div>
+    </div>
+  </div>
+</div>
+
+<!-- MAUI DAY 2 -->
+<div class="sh hi"><span class="bdg hi">Maui Day 2</span><h2>Thursday September 3 — Haleakala Sunrise</h2></div>
+<div class="dc star" id="h6">
+  <div class="dh" onclick="tog('h6')">
+    <div class="dn star"><span class="s">Sep</span><span class="b">3</span></div>
+    <div class="di"><div class="dl">Thu Sep 3</div><div class="dt">🌟 Haleakala Sunrise + Sliding Sands Crater Hike</div><div class="ds">2:30am alarm · above the clouds · crater hike · rest afternoon</div></div>
+    <div class="ch">▼</div>
+  </div>
+  <div class="db">
+    <div class="sched">
+      <div class="sr"><div class="st star">2:30am</div><div class="sc-row"><div class="stl">Wake up · Dress warm · Depart</div><div class="sd">30–40°F at summit. Wear Alaska layers — fleece + shell + hat + gloves + hand warmers. Bring water and snacks.</div>
+      <span class="tag warn-tag">⚠️ 30–40°F at summit · dress like Alaska</span></div></div>
+      <div class="sr"><div class="st star">3:00am</div><div class="sc-row"><div class="stl">Drive to Haleakala Summit (45 min)</div><div class="sd">Dark winding mountain road, steep switchbacks. Drive carefully. Sunrise permit required — tickets drop 2 days before on recreation.gov. Plan B: sunset visit (no permit required).</div>
+      <a href="https://maps.google.com/?q=Haleakala+National+Park+Summit+Maui" target="_blank" class="map-link hi">📍 Summit</a>
+      <a href="https://www.recreation.gov/timed-entry/253731" target="_blank" class="web-link">🌐 Book Permit</a>
+      <span class="tag pending">🔴 Permit: check recreation.gov 2 days before</span></div></div>
+      <div class="sr"><div class="st star">5:30am</div><div class="sc-row"><div class="stl">Haleakala Sunrise — Above the clouds</div><div class="sd">10,023ft. Sun rises above a sea of clouds below you. Volcanic crater glows red and orange. One of the most extraordinary mornings possible anywhere on earth.</div>
+      <span class="tag ctr">⭐ Hawaii Centerpiece #3 — most surreal morning of trip</span></div></div>
+      <div class="sr"><div class="st star">7:00am</div><div class="sc-row"><div class="stl">Sliding Sands Trail — Into the crater</div><div class="sd">2–2.5 miles down into the crater on cinder. Looks like Mars. Silversword plants found nowhere else on earth. Don't underestimate the hike back up at altitude. Allow 3hrs total.</div>
+      <a href="https://maps.google.com/?q=Sliding+Sands+Trail+Haleakala+Maui" target="_blank" class="map-link hi">📍 Trail</a>
+      <span class="tag must">Don't skip — crater unlike anything on earth</span></div></div>
+      <div class="sr"><div class="st star">10:00am</div><div class="sc-row"><div class="stl">Drive down · Lunch Kula or Makawao</div><div class="sd">Upcountry Maui, farms, lavender fields, great food.</div>
+      <a href="https://maps.google.com/?q=Kula+Bistro+Maui+Hawaii" target="_blank" class="map-link hi">📍 Kula Bistro</a>
+      <a href="https://maps.google.com/?q=Komoda+Store+Bakery+Makawao+Maui" target="_blank" class="map-link hi">📍 Komoda Bakery</a></div></div>
+      <div class="sr"><div class="st star">1:00pm</div><div class="sc-row"><div class="stl">Return Kihei · Rest afternoon</div><div class="sd">You've been up since 2:30am. Rest is not optional.</div>
+      <span class="tag tip-tag">Rest is mandatory after 2:30am alarm + crater hike</span></div></div>
+    </div>
+    <div class="alt-box hi"><h4>🌅 Plan B — if sunrise permit unavailable</h4><ul>
+      <li>Drive up for sunset instead — no permit required</li>
+      <li>Arrive summit by 5:30pm — equally spectacular above the clouds</li>
+      <li>Do Sliding Sands hike next morning during normal hours</li>
+    </ul></div>
+  </div>
+</div>
+
+<!-- MAUI DAY 3 -->
+<div class="sh hi"><span class="bdg hi">Maui Day 3</span><h2>Friday September 4 — Road to Hana</h2></div>
+<div class="dc star" id="h7">
+  <div class="dh" onclick="tog('h7')">
+    <div class="dn star"><span class="s">Sep</span><span class="b">4</span></div>
+    <div class="di"><div class="dl">Fri Sep 4</div><div class="dt">🌟 Full Road to Hana + Pipiwai Trail + Waianapanapa</div><div class="ds">6am depart · Paia → Keanae → Waianapanapa 3–6pm · Pipiwai Trail</div></div>
+    <div class="ch">▼</div>
+  </div>
+  <div class="db">
+    <div class="sched">
+      <div class="sr"><div class="st star">6:00am</div><div class="sc-row"><div class="stl">Depart Kihei for Paia (40 min)</div><div class="sd">Leave early — traffic builds by 9am. Fill gas before leaving Kihei.</div>
+      <span class="tag warn-tag">⚠️ Leave by 6am · traffic builds fast</span></div></div>
+      <div class="sr"><div class="st star">6:45am</div><div class="sc-row"><div class="stl">Paia Town — Breakfast</div><div class="sd">Charming surf town, start of Hana Highway.</div>
+      <a href="https://maps.google.com/?q=Paia+Fish+Market+Maui+Hawaii" target="_blank" class="map-link hi">📍 Paia Fish Market</a>
+      <a href="https://maps.google.com/?q=Mana+Foods+Paia+Maui" target="_blank" class="map-link hi">📍 Mana Foods</a></div></div>
+      <div class="sr"><div class="st star">7:30am</div><div class="sc-row"><div class="stl">Hana Highway begins — 52 miles · 600 curves · 56 bridges</div><div class="sd">Drive slowly. The road is the experience. Pull over whenever you want.</div>
+      <a href="https://maps.google.com/?q=Hana+Highway+Maui+Hawaii" target="_blank" class="map-link hi">📍 Hana Highway</a></div></div>
+      <div class="sr"><div class="st star">9:00am</div><div class="sc-row"><div class="stl">Keanae Peninsula</div><div class="sd">Stunning lava peninsula, taro fields, 1860s church. One of the most photogenic spots on Maui.</div>
+      <a href="https://maps.google.com/?q=Keanae+Peninsula+Maui+Hawaii" target="_blank" class="map-link hi">📍 Keanae</a>
+      <span class="tag must">Don't skip</span></div></div>
+      <div class="sr"><div class="st star">1:00pm</div><div class="sc-row"><div class="stl">Hana Town — Lunch</div><div class="sd">Hasegawa General Store. Hana Farms banana bread — legendary.</div>
+      <a href="https://maps.google.com/?q=Hana+Farms+Maui+Hawaii" target="_blank" class="map-link hi">📍 Hana Farms</a>
+      <span class="tag tip-tag">Hana Farms banana bread — legendary</span></div></div>
+      <div class="sr"><div class="st star">2:00pm</div><div class="sc-row"><div class="stl">Pipiwai Trail — Bamboo Forest + Waimoku Falls</div><div class="sd">4mi round trip. Towering bamboo forest + 400ft waterfall. Best hike on Maui. $30/car park entry or NPS pass. Must arrive before 4pm.</div>
+      <a href="https://maps.google.com/?q=Pipiwai+Trail+Kipahulu+Maui+Hawaii" target="_blank" class="map-link hi">📍 Pipiwai Trail</a>
+      <span class="tag must">Best hike on Maui · arrive before 4pm</span></div></div>
+      <div class="sr"><div class="st star">3:00pm</div><div class="sc-row"><div class="stl">Waianapanapa State Park — Black Sand Beach (3–6pm)</div><div class="sd">Black volcanic sand beach, sea caves, lava arches, blow holes. Permit booked for 3–6pm slot. Sea turtles in the water.</div>
+      <a href="https://maps.google.com/?q=Waianapanapa+State+Park+Maui+Hawaii" target="_blank" class="map-link hi">📍 Waianapanapa</a>
+      <a href="https://gostateparks.hawaii.gov/waianapanapa" target="_blank" class="web-link">🌐 gostateparks.hawaii.gov</a>
+      <span class="tag booked">✅ $26.65 Ammar · 3–6pm slot</span>
+      <span class="tag warn-tag">⚠️ Drive directly from Pipiwai Trail (15 min)</span></div></div>
+      <div class="sr"><div class="st star">6:00pm</div><div class="sc-row"><div class="stl">Return drive decision</div><div class="sd">Option A: Same Hana Highway back (greener, more waterfalls, 2hrs). Option B: Kaupou back road loop (rough unpaved, different dry landscape, Jeep Wrangler handles it, 2.5hrs). Decide based on energy.</div>
+      <span class="tag optional">Kaupou loop — Jeep handles it · different landscape</span></div></div>
+    </div>
+    <div class="warn-box"><div class="wt">⚠️ Pipiwai Trail closes at 4pm for entry</div><p>Must arrive Kipahulu trailhead by 3:30pm at latest. If running late, do Waianapanapa first (it's before Hana on the highway) then Pipiwai.</p></div>
+  </div>
+</div>
+
+<!-- MAUI DAY 4 -->
+<div class="sh hi"><span class="bdg hi">Maui Day 4</span><h2>Saturday September 5 — Light Morning · Fly Honolulu</h2></div>
+<div class="dc conf" id="h8">
+  <div class="dh" onclick="tog('h8')">
+    <div class="dn hi"><span class="s">Sep</span><span class="b">5</span></div>
+    <div class="di"><div class="dl">Sat Sep 5</div><div class="dt">Light morning · Return Jeep · Fly OGG→HNL 11:36am</div><div class="ds">Beach swim · return car · fly Honolulu</div></div>
+    <div class="ch">▼</div>
+  </div>
+  <div class="db">
+    <div class="sched">
+      <div class="sr"><div class="st hi">7:00am</div><div class="sc-row"><div class="stl">Light morning — Kamaole Beach or Big Beach</div><div class="sd">Kamaole Beach walkable from Kihei Airbnb. Big Beach (Makena) 15 min south — best beach on Maui.</div>
+      <a href="https://maps.google.com/?q=Kamaole+Beach+Park+Kihei+Maui" target="_blank" class="map-link hi">📍 Kamaole Beach</a>
+      <a href="https://maps.google.com/?q=Big+Beach+Makena+Maui+Hawaii" target="_blank" class="map-link hi">📍 Big Beach</a></div></div>
+      <div class="sr"><div class="st hi">9:00am</div><div class="sc-row"><div class="stl">Return Jeep Wrangler · Check out Airbnb</div><div class="sd">OGG is 15 min from Kihei. Return car and check in by 10:30am.</div>
+      <span class="tag warn-tag">⚠️ Check out by 9am · OGG by 10:30am</span></div></div>
+      <div class="sr"><div class="st hi">11:36am</div><div class="sc-row"><div class="stl">Fly OGG → HNL (42 min)</div><div class="sd">Arrive HNL 12:18pm. Pick up rental car at HNL.</div>
+      <span class="tag booked">✅ $255 Ammar</span></div></div>
+    </div>
+    <div class="food-box"><h4>🍽 Last Maui breakfast</h4><ul>
+      <li>🍳 <a href="https://maps.google.com/?q=Kihei+Caffe+Maui+Hawaii" target="_blank" class="map-link hi">📍 Kihei Caffe</a> — best breakfast, cash only, arrive by 7am</li>
+      <li>🌮 <a href="https://maps.google.com/?q=Coconut's+Fish+Cafe+Kihei+Maui" target="_blank" class="map-link hi">📍 Coconut's Fish Cafe</a> — excellent fish tacos, quick</li>
+    </ul></div>
+  </div>
+</div>
+
+</div><!-- end hawaii -->
+
+<!-- =================== HONOLULU =================== -->
+<div class="sec" id="honolulu">
+
+<div class="strip">
+  <div class="sc hn"><div class="n">Sep 5–6</div><div class="l">Dates</div></div>
+  <div class="sc hn"><div class="n">1 night</div><div class="l">Outrigger Beachcomber</div></div>
+  <div class="sc hn"><div class="n">UTV Tour</div><div class="l">3:45pm Sep 5</div></div>
+  <div class="sc hn"><div class="n">3pm</div><div class="l">HNL→JFK Sep 6</div></div>
+</div>
+
+<!-- HNL DAY 1 -->
+<div class="sh hn"><span class="bdg hn">HNL Day 1</span><h2>Saturday September 5 — Arrive + Explore + UTV Tour</h2></div>
+<div class="dc conf" id="hn1">
+  <div class="dh" onclick="tog('hn1')">
+    <div class="dn hn"><span class="s">Sep</span><span class="b">5</span></div>
+    <div class="di"><div class="dl">Sat Sep 5</div><div class="dt">Arrive HNL 12:18pm · UTV Tour · Explore Waikiki</div><div class="ds">Poke · Leonard's · Waikiki walk · UTV 3:45pm · Ala Moana sunset</div></div>
+    <div class="ch">▼</div>
+  </div>
+  <div class="db">
+    <div class="sched">
+      <div class="sr"><div class="st hn">12:18pm</div><div class="sc-row"><div class="stl">Land HNL · Pick up rental car</div><div class="sd">Car rental Sep 5 12pm–Sep 6 12pm. Drive to Outrigger Waikiki Beachcomber (10 min).</div>
+      <a href="https://maps.google.com/?q=Daniel+K+Inouye+International+Airport+Honolulu" target="_blank" class="map-link hn">📍 HNL Airport</a>
+      <span class="tag booked">✅ Car $70.30 Ammar</span></div></div>
+      <div class="sr"><div class="st hn">1:00pm</div><div class="sc-row"><div class="stl">Check in Outrigger Waikiki Beachcomber</div><div class="sd">Right on Kalakaua Avenue, steps from Waikiki Beach. Drop bags even if room not ready.</div>
+      <a href="https://maps.google.com/?q=Outrigger+Waikiki+Beachcomber+Hotel+Honolulu" target="_blank" class="map-link hn">📍 Hotel</a>
+      <span class="tag booked">✅ $390.68 Ammar</span></div></div>
+      <div class="sr"><div class="st hn">1:30pm</div><div class="sc-row"><div class="stl">Ono Seafood — Best poke in Hawaii</div><div class="sd">Cash only. Small shop. Order ahi shoyu + spicy ahi. Best poke bowl you will ever eat.</div>
+      <a href="https://maps.google.com/?q=Ono+Seafood+Honolulu+Hawaii" target="_blank" class="map-link hn">📍 Ono Seafood</a>
+      <span class="tag must">Best poke in Hawaii — do not skip</span></div></div>
+      <div class="sr"><div class="st hn">2:30pm</div><div class="sc-row"><div class="stl">Leonard's Bakery — Malasadas</div><div class="sd">Portuguese donuts fried to order. Get a dozen — original, cinnamon, haupia filling.</div>
+      <a href="https://maps.google.com/?q=Leonard's+Bakery+Honolulu+Hawaii" target="_blank" class="map-link hn">📍 Leonard's Bakery</a>
+      <span class="tag must">Legendary · get a dozen</span></div></div>
+      <div class="sr"><div class="st hn">2:45pm</div><div class="sc-row"><div class="stl">Drive to Kualoa Ranch for UTV Tour (45 min)</div><div class="sd">49-560 Kamehameha Highway, Kaneohe, HI 96744. Meet at 2:45pm for 3:30pm tour.</div>
+      <a href="https://maps.google.com/?q=49-560+Kamehameha+Highway+Kaneohe+HI+96744" target="_blank" class="map-link hn">📍 Kualoa Ranch</a>
+      <a href="https://www.kualoa.com" target="_blank" class="web-link">🌐 kualoa.com</a>
+      <span class="tag warn-tag">⚠️ Meet at 2:45pm · allow 45 min drive</span></div></div>
+      <div class="sr"><div class="st hn">3:30pm</div><div class="sc-row"><div class="stl">2-Hour UTV Raptor Tour — Kualoa Ranch</div><div class="sd">Off-road UTV adventure through dramatic Ko'olau mountain valley. Movie filming location (Jurassic Park, Jumanji). High-powered side-by-sides on trails with ocean + valley views.</div>
+      <span class="tag booked">✅ $488.25 Ammar</span></div></div>
+      <div class="sr"><div class="st hn">6:00pm</div><div class="sc-row"><div class="stl">Drive back to Waikiki (45 min) · Beach walk</div><div class="sd">30-minute walk on Waikiki Beach. The most iconic beach in Hawaii.</div>
+      <a href="https://maps.google.com/?q=Waikiki+Beach+Honolulu+Hawaii" target="_blank" class="map-link hn">📍 Waikiki Beach</a></div></div>
+      <div class="sr"><div class="st hn">7:00pm</div><div class="sc-row"><div class="stl">Sunset at Magic Island — Ala Moana Beach Park</div><div class="sd">Locals-only beach. No tourists. Beautiful lagoon, Diamond Head behind you, Pacific in front. Best sunset in Honolulu.</div>
+      <a href="https://maps.google.com/?q=Magic+Island+Ala+Moana+Beach+Park+Honolulu" target="_blank" class="map-link hn">📍 Magic Island</a>
+      <span class="tag must">Locals sunset spot · no tourists</span></div></div>
+      <div class="sr"><div class="st hn">8:00pm</div><div class="sc-row"><div class="stl">Dinner — Marukame Udon</div><div class="sd">$8 udon bowl. Line moves in 10 min. Legendary. Order kakiage udon + tempura.</div>
+      <a href="https://maps.google.com/?q=Marukame+Udon+Waikiki+Honolulu" target="_blank" class="map-link hn">📍 Marukame Udon</a>
+      <span class="tag must">$8 udon · legendary</span></div></div>
+    </div>
+    <div class="food-box"><h4>🍽 Honolulu complete food list</h4><ul>
+      <li>🐟 <a href="https://maps.google.com/?q=Ono+Seafood+Honolulu+Hawaii" target="_blank" class="map-link hn">📍 Ono Seafood</a> — best poke in Hawaii, cash only</li>
+      <li>🐟 <a href="https://maps.google.com/?q=Ahi+and+Vegetable+Honolulu+Hawaii" target="_blank" class="map-link hn">📍 Ahi & Vegetable</a> — second best poke, good alternative</li>
+      <li>🍩 <a href="https://maps.google.com/?q=Leonard's+Bakery+Honolulu+Hawaii" target="_blank" class="map-link hn">📍 Leonard's Bakery</a> — malasadas since 1952, get a dozen</li>
+      <li>🍜 <a href="https://maps.google.com/?q=Marukame+Udon+Waikiki+Honolulu" target="_blank" class="map-link hn">📍 Marukame Udon</a> — $8 bowls, best cheap meal in Hawaii</li>
+      <li>☕ <a href="https://maps.google.com/?q=Island+Vintage+Coffee+Waikiki+Honolulu" target="_blank" class="map-link hn">📍 Island Vintage Coffee</a> — best coffee in Waikiki, opens early</li>
+      <li>🍩 <a href="https://maps.google.com/?q=Liliha+Bakery+Honolulu+Hawaii" target="_blank" class="map-link hn">📍 Liliha Bakery</a> — famous coco puffs, second legendary bakery</li>
+    </ul></div>
+    <div class="sleep-box">
+      <div class="sl">🛏 Sleep — Final Night</div>
+      <div class="sa">Outrigger Waikiki Beachcomber Hotel · Waikiki, Honolulu</div>
+      <div class="sn">$390.68 paid by Ammar · Sep 5–6 · Steps from Waikiki Beach</div>
+    </div>
+    <a href="https://maps.google.com/?q=Outrigger+Waikiki+Beachcomber+Hotel+Honolulu" target="_blank" class="map-link hn" style="margin-top:8px;display:inline-flex;">📍 Hotel on Maps</a>
+  </div>
+</div>
+
+<!-- HNL DAY 2 -->
+<div class="sh hn"><span class="bdg hn">HNL Day 2</span><h2>Sunday September 6 — Diamond Head · Fly Home</h2></div>
+<div class="dc conf" id="hn2">
+  <div class="dh" onclick="tog('hn2')">
+    <div class="dn hn"><span class="s">Sep</span><span class="b">6</span></div>
+    <div class="di"><div class="dl">Sun Sep 6</div><div class="dt">Diamond Head at Dawn · Fly HNL→JFK 3pm</div><div class="ds">5:30am hike · coffee · pack · fly home</div></div>
+    <div class="ch">▼</div>
+  </div>
+  <div class="db">
+    <div class="sched">
+      <div class="sr"><div class="st hn">5:30am</div><div class="sc-row"><div class="stl">Diamond Head Summit Hike</div><div class="sd">1.6 miles, paved, 560ft. Sunrise views before crowds. Summit overlooks all of Waikiki + Pacific. Military bunkers + tunnels along trail. Back by 7:30am.</div>
+      <a href="https://maps.google.com/?q=Diamond+Head+State+Monument+Honolulu+Hawaii" target="_blank" class="map-link hn">📍 Diamond Head</a>
+      <a href="https://gostateparks.hawaii.gov/diamond-head" target="_blank" class="web-link">🌐 Permit · $5/person</a>
+      <span class="tag optional">Optional but highly recommended</span></div></div>
+      <div class="sr"><div class="st hn">7:30am</div><div class="sc-row"><div class="stl">Island Vintage Coffee — Waikiki</div><div class="sd">Best coffee in Waikiki. Açaí bowls + smoothies. Walk to beach with coffee for the last time.</div>
+      <a href="https://maps.google.com/?q=Island+Vintage+Coffee+Waikiki+Honolulu" target="_blank" class="map-link hn">📍 Island Vintage Coffee</a></div></div>
+      <div class="sr"><div class="st hn">9:00am</div><div class="sc-row"><div class="stl">Checkout · Pack · Return rental car</div><div class="sd">Check out by 11am. Return car at HNL airport (ends Sep 6 12pm).</div>
+      <span class="tag warn-tag">⚠️ Return car at HNL · check out by 11am</span></div></div>
+      <div class="sr"><div class="st hn">12:00pm</div><div class="sc-row"><div class="stl">HNL Airport — Check in</div><div class="sd">Check in 3hrs before 3pm departure. Arrive by noon.</div>
+      <a href="https://maps.google.com/?q=Daniel+K+Inouye+International+Airport+Honolulu" target="_blank" class="map-link hn">📍 HNL Airport</a>
+      <span class="tag warn-tag">⚠️ Arrive HNL by noon</span></div></div>
+      <div class="sr"><div class="st hn">3:00pm</div><div class="sc-row"><div class="stl">✈️ Fly HNL → JFK · Arrive NYC ~11pm</div><div class="sd">Ammar + Yazeed: $968.66 paid by Ammar. Aziz on separate booking. Trip complete.</div>
+      <span class="tag booked">✅ $968.66 Ammar + Yazeed</span></div></div>
+    </div>
+    <div class="alt-box hn"><h4>🌅 If skipping Diamond Head</h4><ul>
+      <li><a href="https://maps.google.com/?q=Waikiki+Beach+Honolulu+Hawaii" target="_blank" class="map-link hn">📍 Waikiki Beach</a> — sunrise swim, watch surfers, walk the strip</li>
+      <li><a href="https://maps.google.com/?q=Eggs+n+Things+Waikiki+Honolulu" target="_blank" class="map-link hn">📍 Eggs 'n Things</a> — classic Waikiki breakfast, lines but worth it</li>
+      <li><a href="https://maps.google.com/?q=Koko+Head+Crater+Trail+Honolulu+Hawaii" target="_blank" class="map-link hn">📍 Koko Head Crater</a> — 1,000 stairs, 45 min, incredible views if energetic</li>
+    </ul></div>
+  </div>
+</div>
+
+</div><!-- end honolulu -->
+
+<!-- =================== COSTS =================== -->
+<div class="sec" id="costs">
+
+<div class="cost-hero">
+  <h2>Full Trip Cost Summary</h2>
+  <div class="cost-total">$23,233.19 <span style="font-size:1rem;opacity:0.6;font-weight:400;">confirmed total</span></div>
+  <div style="font-size:12px;opacity:0.65;margin-top:4px;">All confirmed bookings · Alaska + Hawaii · 18 days · Ammar, Yazeed & Aziz</div>
+  <div class="cost-grid">
+    <div class="cost-card"><div class="cn">💳 Ammar paid</div><div class="ca">$21,215.01</div><div class="cs">Primary payer for almost everything</div></div>
+    <div class="cost-card"><div class="cn">💳 Yazeed paid</div><div class="ca">$2,018.18</div><div class="cs">Talkeetna Airbnb + Turo SUV</div></div>
+  </div>
+</div>
+
+<!-- ALASKA COSTS -->
+<div class="ctable">
+  <h3 class="ak">🏔 Alaska — Confirmed Costs</h3>
+  <table>
+    <thead><tr><th>Item</th><th>Date</th><th>Amount</th><th>Paid by</th></tr></thead>
+    <tbody>
+      <tr><td><span class="iname">NYC → ANC Flights</span><span class="isub">Ammar + Yazeed only · Aziz separate</span></td><td>Aug 20</td><td class="price">$519.80</td><td><span class="pb pb-am">Ammar</span></td></tr>
+      <tr><td><span class="iname">Anchorage Airbnb — Night 1</span><span class="isub">2906 Aspen Drive, AK 99517</span></td><td>Aug 20–21</td><td class="price">$208.09</td><td><span class="pb pb-am">Ammar</span></td></tr>
+      <tr><td><span class="iname">Seward Airbnb</span><span class="isub">14694 Willow Drive, AK 99664 · 2 nights</span></td><td>Aug 21–23</td><td class="price">$749.55</td><td><span class="pb pb-am">Ammar</span></td></tr>
+      <tr><td><span class="iname">Major Marine Northwestern Fjords Cruise</span><span class="isub">8.5hrs · 3 people</span></td><td>Aug 22</td><td class="price">$1,020.39</td><td><span class="pb pb-am">Ammar</span></td></tr>
+      <tr><td><span class="iname">Aialik Glacier & Wildlife Day Trip</span><span class="isub">Sunny Cove Sea Kayaking · 7am–5:30pm</span></td><td>Aug 23</td><td class="price">$1,691.61</td><td><span class="pb pb-am">Ammar</span></td></tr>
+      <tr><td><span class="iname">Homer Airbnb</span><span class="isub">244 West Pioneer Ave, AK 99603</span></td><td>Aug 23–24</td><td class="price">$354.83</td><td><span class="pb pb-am">Ammar</span></td></tr>
+      <tr><td><span class="iname">Katmai Bear Viewing — Emerald Air</span><span class="isub">5hrs ground time · 3 people</span></td><td>Aug 24</td><td class="price">$5,072.10</td><td><span class="pb pb-am">Ammar</span></td></tr>
+      <tr><td><span class="iname">Cooper Landing Airbnb</span><span class="isub">18523 Sterling Hwy, AK 99572</span></td><td>Aug 24–25</td><td class="price">$233.94</td><td><span class="pb pb-am">Ammar</span></td></tr>
+      <tr><td><span class="iname">K2 Aviation — Top of the World + Glacier Landing</span><span class="isub">4:00–6:30pm · Talkeetna</span></td><td>Aug 25</td><td class="price">$2,227.20</td><td><span class="pb pb-am">Ammar</span></td></tr>
+      <tr><td><span class="iname">Talkeetna Airbnb</span><span class="isub">2 nights · Aug 25–27</span></td><td>Aug 25–27</td><td class="price">$560.00</td><td><span class="pb pb-ya">Yazeed</span></td></tr>
+      <tr><td><span class="iname">Anchorage Airbnb — Night 8</span><span class="isub">2906 Aspen Drive, AK 99517 (same as Night 1)</span></td><td>Aug 27–28</td><td class="price">$208.09</td><td><span class="pb pb-am">Ammar</span></td></tr>
+      <tr><td><span class="iname">Turo SUV Rental</span><span class="isub">Pickup: 360 W 76th Ave, Anchorage · Aug 21–28</span></td><td>Aug 21–28</td><td class="price">$1,458.18</td><td><span class="pb pb-ya">Yazeed</span></td></tr>
+    </tbody>
+    <tfoot><tr><td><strong>Alaska Total</strong></td><td></td><td class="price" style="font-size:15px;color:var(--ak);"><strong>$14,303.78</strong></td><td></td></tr></tfoot>
+  </table>
+</div>
+
+<!-- HAWAII COSTS -->
+<div class="ctable">
+  <h3 class="hi">🌺 Hawaii — Confirmed Costs</h3>
+  <table>
+    <thead><tr><th>Item</th><th>Date</th><th>Amount</th><th>Paid by</th></tr></thead>
+    <tbody>
+      <tr><td><span class="iname">ANC → HNL</span><span class="isub">Alaska to Hawaii</span></td><td>Aug 28</td><td class="price hi">$769.80</td><td><span class="pb pb-am">Ammar</span></td></tr>
+      <tr><td><span class="iname">Best Western Plaza Hotel HNL</span><span class="isub">Layover night · near airport</span></td><td>Aug 28–29</td><td class="price hi">$178.47</td><td><span class="pb pb-am">Ammar</span></td></tr>
+      <tr><td><span class="iname">HNL → LIH (AS1033)</span><span class="isub">Departs 8:30am · arrives 9:10am · 3 people</span></td><td>Aug 29</td><td class="price hi">$254.00</td><td><span class="pb pb-am">Ammar</span></td></tr>
+      <tr><td><span class="iname">Sixt Rental Car — Kauai</span><span class="isub">LIH airport · Res. 9737911191</span></td><td>Aug 29–Sep 2</td><td class="price hi">$218.60</td><td><span class="pb pb-am">Ammar</span></td></tr>
+      <tr><td><span class="iname">Jack Harter Helicopter — Doors-Off 60min</span><span class="isub">4231 Ahukini Rd, Lihue · Check-in 10:15am · Flight 11am</span></td><td>Aug 29</td><td class="price hi">$1,462.80</td><td><span class="pb pb-am">Ammar</span></td></tr>
+      <tr><td><span class="iname">Princeville Airbnb</span><span class="isub">3880 Wyllie Rd, Princeville, HI 96722 · 4 nights</span></td><td>Aug 29–Sep 2</td><td class="price hi">$1,282.26</td><td><span class="pb pb-am">Ammar</span></td></tr>
+      <tr><td><span class="iname">Haena State Park Shuttle</span><span class="isub">Boarding 7am · Princeville Makai Golf Club</span></td><td>Aug 30</td><td class="price hi">$135.00</td><td><span class="pb pb-am">Ammar</span></td></tr>
+      <tr><td><span class="iname">Captain Andy's Na Pali Star Snorkel BBQ</span><span class="isub">Check-in 7:15am · Port Allen · 5.5hrs</span></td><td>Aug 31</td><td class="price hi">$883.05</td><td><span class="pb pb-am">Ammar</span></td></tr>
+      <tr><td><span class="iname">LIH → OGG</span><span class="isub">Departs 9:26am · 3 people</span></td><td>Sep 2</td><td class="price hi">$206.70</td><td><span class="pb pb-am">Ammar</span></td></tr>
+      <tr><td><span class="iname">Iao Valley State Monument Permit</span><span class="isub">10:30am–12pm slot · 3 people</span></td><td>Sep 2</td><td class="price hi">$25.65</td><td><span class="pb pb-am">Ammar</span></td></tr>
+      <tr><td><span class="iname">Jeep Wrangler 4WD — Maui</span><span class="isub">OGG airport · Sep 2–5</span></td><td>Sep 2–5</td><td class="price hi">$270.16</td><td><span class="pb pb-am">Ammar</span></td></tr>
+      <tr><td><span class="iname">Kihei Airbnb</span><span class="isub">2387 S Kihei Rd, Kihei, HI 96753 · 3 nights</span></td><td>Sep 2–5</td><td class="price hi">$1,043.38</td><td><span class="pb pb-am">Ammar</span></td></tr>
+      <tr><td><span class="iname">Waianapanapa State Park Permit</span><span class="isub">Black sand beach · 3–6pm slot</span></td><td>Sep 4</td><td class="price hi">$26.65</td><td><span class="pb pb-am">Ammar</span></td></tr>
+      <tr><td><span class="iname">OGG → HNL</span><span class="isub">Departs 11:36am · arrives 12:18pm · 3 people</span></td><td>Sep 5</td><td class="price hi">$255.00</td><td><span class="pb pb-am">Ammar</span></td></tr>
+      <tr><td><span class="iname">HNL Rental Car</span><span class="isub">Sep 5 12pm – Sep 6 12pm</span></td><td>Sep 5–6</td><td class="price hi">$70.30</td><td><span class="pb pb-am">Ammar</span></td></tr>
+      <tr><td><span class="iname">Outrigger Waikiki Beachcomber Hotel</span><span class="isub">1 night · Waikiki</span></td><td>Sep 5–6</td><td class="price hi">$390.68</td><td><span class="pb pb-am">Ammar</span></td></tr>
+      <tr><td><span class="iname">2-Hour UTV Raptor Tour — Kualoa Ranch</span><span class="isub">49-560 Kamehameha Hwy · Meet 2:45pm</span></td><td>Sep 5</td><td class="price hi">$488.25</td><td><span class="pb pb-am">Ammar</span></td></tr>
+      <tr><td><span class="iname">HNL → JFK</span><span class="isub">3pm departure · Ammar + Yazeed only · Aziz separate</span></td><td>Sep 6</td><td class="price hi">$968.66</td><td><span class="pb pb-am">Ammar</span></td></tr>
+    </tbody>
+    <tfoot><tr><td><strong>Hawaii Total</strong></td><td></td><td class="price hi" style="font-size:15px;"><strong>$8,929.41</strong></td><td></td></tr></tfoot>
+  </table>
+</div>
+
+<!-- GRAND TOTAL -->
+<div style="background:var(--card);border:0.5px solid var(--border);border-radius:var(--r);padding:16px 18px;margin-bottom:1.4rem;">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:1rem;">
+    <div style="background:#E6F1FB;border-radius:var(--rs);padding:12px;text-align:center;">
+      <div style="font-size:10.5px;font-weight:700;color:var(--ak);text-transform:uppercase;margin-bottom:4px;">Alaska Total</div>
+      <div style="font-size:1.4rem;font-weight:800;color:var(--ak);">$14,303.78</div>
+    </div>
+    <div style="background:var(--hi-l);border-radius:var(--rs);padding:12px;text-align:center;">
+      <div style="font-size:10.5px;font-weight:700;color:var(--hi);text-transform:uppercase;margin-bottom:4px;">Hawaii Total</div>
+      <div style="font-size:1.4rem;font-weight:800;color:var(--hi);">$8,929.41</div>
+    </div>
+    <div style="background:#042C53;border-radius:var(--rs);padding:12px;text-align:center;">
+      <div style="font-size:10.5px;font-weight:700;color:rgba(255,255,255,0.7);text-transform:uppercase;margin-bottom:4px;">Grand Total</div>
+      <div style="font-size:1.4rem;font-weight:800;color:#fff;">$23,233.19</div>
+    </div>
+  </div>
+  <div style="font-size:11.5px;color:var(--muted);background:#fafaf8;border-radius:var(--rs);padding:10px 12px;">
+    ⏳ <strong>Not included:</strong> Haleakala sunrise permit (~$31), Diamond Head permit (~$15), Sep 1 Kauai activities, food + gas (~$100–150/day), any on-trip purchases. Final total will be higher.
+  </div>
+</div>
+
+<!-- TENTATIVE SPLITS -->
+<div style="background:var(--card);border:0.5px solid var(--border);border-radius:var(--r);padding:16px 18px;margin-bottom:1.4rem;">
+  <h3 style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--pu);margin-bottom:4px;">💸 Tentative Settlement</h3>
+  <p style="font-size:11.5px;color:var(--muted);margin-bottom:14px;">Splits are tentative — will be finalized after trip with all daily expenses included. NYC→ANC and HNL→JFK flights are Ammar + Yazeed only. Aziz paid his own HNL→JFK.</p>
+  <div class="settle ak"><div class="sl">Yazeed → Ammar (tentative · confirmed bookings only)</div><div class="sa">$2,077.34</div><div class="sn">After World Cup debt netting + all Alaska + Hawaii confirmed expenses paid by Ammar for Yazeed</div></div>
+  <div class="settle gn" style="margin-top:8px;"><div class="sl">Aziz → Ammar (tentative)</div><div class="sa">TBD</div><div class="sn">His 1/3 of all group expenses excluding 2-person flights</div></div>
+  <div class="settle pu" style="margin-top:8px;"><div class="sl">Aziz → Yazeed (tentative)</div><div class="sa">$672.73</div><div class="sn">His 1/3 of Yazeed's Turo + Talkeetna payments</div></div>
+  <div style="background:#F9FAFB;border:1.5px dashed #D1D5DB;border-radius:var(--rs);padding:11px 14px;margin-top:12px;font-size:12px;color:var(--muted);line-height:1.7;">
+    ⚠️ <strong>Do not settle until trip is fully complete.</strong> Add daily food, gas, and activity receipts to get final numbers. Yazeed's World Cup ticket credit of $426.78 has been factored into his settlement above.
+  </div>
+</div>
+
+<p class="note">Alaska + Hawaii 2026 · Aug 20–Sep 6 · Ammar, Yazeed & Aziz · Master Itinerary v7.1 · All confirmed bookings · All Google Maps links active</p>
+</div><!-- end costs -->
+
+<script>
+function show(id,el){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('ak','hi','hn','co'));
+  document.getElementById(id).classList.add('on');
+  const m={alaska:'ak',hawaii:'hi',honolulu:'hn',costs:'co'};
+  el.classList.add(m[id]);
+}
+function tog(id){document.getElementById(id).classList.toggle('op');}
+document.addEventListener('DOMContentLoaded',()=>{
+  document.getElementById('a1').classList.add('op');
+  document.querySelectorAll('.tab')[0].classList.add('ak');
+});
+</script>
+</body>
+</html>
